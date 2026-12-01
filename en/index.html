@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="An interdisciplinary team debates how to show a human being in four dimensions and builds a rotatable spacetime model.">
+<title>The Human in 4D</title>
+<link rel="alternate" hreflang="de" href="../">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a lab log in rounds (team, discussion, solutions), then a dark measuring stage for the 4D model */
+:root{
+  --paper:#ECEFF4; --surface:#F8F9FB; --ink:#161D2B; --muted:#586174; --line:#CBD2DE;
+  --accent:#3A4BD0; --warm:#C9681F; --ok:#2F7D55; --no:#B03A3A;
+  --stage:#0C111D; --stage-ink:#DDE3F0; --stage-muted:#8A94AB;
+  --f-display:"Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --paper:#0F131C; --surface:#171D29; --ink:#E4E8F0; --muted:#98A1B4; --line:#2A3244;
+  --accent:#8F9CFF; --warm:#F0A060; --ok:#6CC596; --no:#F08080; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --paper:#0F131C; --surface:#171D29; --ink:#E4E8F0; --muted:#98A1B4; --line:#2A3244;
+  --accent:#8F9CFF; --warm:#F0A060; --ok:#6CC596; --no:#F08080; color-scheme:dark }
+
+*{box-sizing:border-box}
+html,body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;padding-inline:20px;padding-block:0 64px}
+.wrap{max-width:1080px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-display);line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.4rem,7vw,4.6rem);font-weight:800;letter-spacing:-.03em}
+h2{font-size:clamp(1.6rem,3.6vw,2.3rem);font-weight:700;letter-spacing:-.015em}
+h3{font-size:1.2rem;font-weight:700}
+p{margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+header.hero{padding-block:56px 36px;display:grid;gap:18px;border-bottom:1px solid var(--line)}
+.hero .lead{max-width:62ch;font-size:1.15rem;color:var(--muted)}
+.hero h1 .w{color:var(--accent)}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px 18px;font-family:var(--f-mono);font-size:.8rem}
+nav.toc a{text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:2px}
+nav.toc a:hover{border-color:var(--accent)}
+
+section{padding-block:52px 8px;display:grid;gap:22px}
+.sec-head{display:grid;gap:8px;max-width:70ch}
+.sec-head p{color:var(--muted)}
+
+/* Team */
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.member{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.member div{min-width:0}
+.member strong{font-family:var(--f-display);font-size:1.02rem;display:block}
+.member .fach{font-family:var(--f-mono);font-size:.72rem;color:var(--muted);letter-spacing:.04em}
+.member p{font-size:.92rem;margin-top:6px}
+.tag{display:inline-block;font-family:var(--f-mono);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;color:var(--warm);border:1px solid currentColor;border-radius:99px;padding:0 7px;margin-left:6px;vertical-align:2px}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:var(--f-display);font-weight:700;font-size:.95rem;background:hsl(var(--h) 52% 44%)}
+
+/* Discussion */
+.block{display:grid;gap:4px;margin-top:10px}
+.block > h3{margin-bottom:10px;display:flex;gap:10px;align-items:baseline}
+.block > h3 span{font-family:var(--f-mono);font-size:.75rem;color:var(--muted);font-weight:400}
+.turn{display:grid;grid-template-columns:36px 1fr;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.turn .av{width:36px;height:36px;font-size:.8rem}
+.turn div{min-width:0;max-width:68ch}
+.turn .who{font-family:var(--f-display);font-weight:700;font-size:.95rem}
+.turn .who small{font-family:var(--f-mono);font-weight:400;color:var(--muted);font-size:.72rem;margin-left:6px}
+.turn.lay p{font-style:italic}
+
+/* Solutions */
+.solutions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.sol{display:grid;gap:10px;align-content:start;padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.sol .by{font-family:var(--f-mono);font-size:.74rem;color:var(--muted)}
+.sol dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:.93rem}
+.sol dt{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.sol dd{margin:0}
+.verdict{justify-self:start;font-family:var(--f-mono);font-size:.74rem;padding:3px 10px;border-radius:99px;border:1px solid currentColor}
+.v-base{color:var(--ok)} .v-layer{color:var(--accent)} .v-no{color:var(--no)}
+.decision{padding:20px 22px;border:1px solid var(--accent);border-radius:10px;display:grid;gap:10px;max-width:78ch}
+.decision ol{margin:0;padding-left:1.2em;display:grid;gap:6px}
+.scale{font-family:var(--f-mono);font-size:.85rem;font-variant-numeric:tabular-nums;color:var(--muted)}
+
+/* Stage */
+.lab{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0;border-radius:12px;overflow:hidden;background:var(--stage);color:var(--stage-ink);border:1px solid var(--line)}
+.stage{position:relative;min-width:0;aspect-ratio:4/3;max-width:100%;touch-action:none;cursor:grab}
+.stage:active{cursor:grabbing}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage .hint{position:absolute;left:14px;bottom:12px;font-family:var(--f-mono);font-size:.7rem;color:var(--stage-muted);pointer-events:none}
+.stage .badge{position:absolute;left:14px;top:12px;font-family:var(--f-mono);font-size:.74rem;color:var(--stage-ink);letter-spacing:.06em}
+.panel{padding:18px;display:grid;gap:16px;align-content:start;border-left:1px solid #222a3b;font-family:var(--f-mono);font-size:.78rem;min-width:0}
+.panel label{display:grid;gap:6px;color:var(--stage-muted)}
+.panel label b{color:var(--stage-ink);font-weight:600;font-variant-numeric:tabular-nums}
+.panel input[type=range]{width:100%;accent-color:#9AA6FF}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.btn{font:inherit;font-size:.72rem;color:var(--stage-ink);background:#18203100;border:1px solid #33405a;border-radius:6px;padding:7px 4px;cursor:pointer}
+.btn:hover{border-color:#9AA6FF}
+.btn[aria-pressed="true"]{background:#9AA6FF;color:#0C111D;border-color:#9AA6FF}
+.checks{display:grid;gap:6px}
+.checks label{display:flex;gap:8px;align-items:center;grid-template-columns:none}
+.readout{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;border-top:1px solid #222a3b;padding-top:14px;font-variant-numeric:tabular-nums}
+.readout dt{color:var(--stage-muted)}
+.readout dd{margin:0;text-align:right;white-space:nowrap;color:var(--stage-ink)}
+.agebar{height:8px;border-radius:4px;background:linear-gradient(90deg,hsl(35 85% 60%),hsl(345 70% 62%),hsl(285 55% 66%),hsl(230 70% 70%))}
+.agescale{display:flex;justify-content:space-between;color:var(--stage-muted);font-size:.66rem;margin-top:3px}
+
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px 22px}
+.legend div{display:grid;gap:4px;font-size:.93rem;min-width:0}
+.legend b{font-family:var(--f-display)}
+.legend .src{font-family:var(--f-mono);font-size:.7rem;color:var(--muted)}
+.closing{max-width:68ch;color:var(--muted);font-style:italic;border-left:2px solid var(--warm);padding-left:16px}
+
+.decisions{display:grid;gap:14px;padding:18px 20px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.decisions .intro{color:var(--muted);font-size:.95rem;max-width:70ch}
+.dec-list{list-style:none;margin:0;padding:0;display:grid}
+.dec{display:grid;grid-template-columns:4.2rem minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.dec .age{font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-size:.85rem;color:var(--muted)}
+.dec .ttl{font-family:var(--f-display);font-weight:700;min-width:0}
+.dec .opts{display:flex;flex-wrap:wrap;gap:6px;grid-column:2/4}
+.state{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;margin-left:8px;font-weight:400}
+.state.done{color:var(--ok)} .state.open{color:var(--accent)}
+.opt{font-family:var(--f-mono);font-size:.76rem;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:3px 11px;cursor:pointer}
+.opt:hover{border-color:var(--accent)}
+.opt[aria-pressed="true"]{background:var(--accent);color:var(--surface);border-color:var(--accent)}
+.rm{font-family:var(--f-mono);font-size:.7rem;color:var(--muted);background:none;border:0;cursor:pointer;text-decoration:underline}
+#decForm{display:flex;flex-wrap:wrap;gap:10px;align-items:end;border-top:1px solid var(--line);padding-top:14px}
+#decForm label{display:grid;gap:4px;font-family:var(--f-mono);font-size:.7rem;color:var(--muted);letter-spacing:.04em}
+#decForm input{font:inherit;font-family:var(--f-body);font-size:.95rem;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:6px 9px;min-width:0}
+#fAge{width:5.5rem} #fTitle{width:min(100%,15rem)} #fOpts{width:min(100%,17rem)}
+.add{font-family:var(--f-mono);font-size:.78rem;background:var(--accent);color:var(--surface);border:0;border-radius:6px;padding:8px 14px;cursor:pointer}
+.formmsg{font-family:var(--f-mono);font-size:.72rem;color:var(--no);flex-basis:100%}
+.tg{display:inline-block;font-size:.58rem;letter-spacing:.06em;border:1px solid currentColor;border-radius:3px;padding:0 4px;margin-left:6px;vertical-align:1px}
+.tg.inv{color:#7FD6A6} .tg.rel{color:#F0A060} .tg.mod{color:#8A94AB}
+.note .tg.inv{color:var(--ok)} .note .tg.rel{color:var(--warm)}
+.reframe{display:grid;gap:18px;padding:22px;border:1px solid var(--accent);border-radius:10px}
+.reframe .old{font-family:var(--f-mono);font-size:.8rem;color:var(--muted);text-decoration:line-through;text-decoration-color:var(--no)}
+.reframe .new{font-family:var(--f-display);font-weight:700;font-size:clamp(1.3rem,3vw,1.75rem);line-height:1.2;text-wrap:balance;max-width:34ch}
+.inv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px 26px}
+.inv-grid h4{margin:0 0 6px;font-family:var(--f-mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+.inv-grid .i h4{color:var(--ok)} .inv-grid .r h4{color:var(--warm)}
+.inv-grid ul{margin:0;padding-left:1.1em;display:grid;gap:3px;font-size:.95rem}
+.note{color:var(--muted);font-size:.95rem;max-width:72ch}
+figure.scale-fig{margin:0;display:grid;gap:10px;padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.scale-fig .svgwrap{overflow-x:auto}
+.scale-fig svg{display:block;width:100%;max-width:560px;height:auto}
+.scale-fig figcaption{font-size:.93rem;color:var(--muted);max-width:70ch}
+.sv-ax{stroke:var(--muted);stroke-width:1} .sv-cone{fill:var(--accent);fill-opacity:.09;stroke:var(--accent);stroke-width:1.2}
+.sv-wl{stroke:var(--warm);stroke-width:1} .sv-t{fill:var(--muted);font-family:var(--f-mono);font-size:11px} .sv-tb{fill:var(--ink);font-family:var(--f-mono);font-size:11.5px}
+@media (min-width:821px){ .lab .stage{aspect-ratio:auto;min-height:560px} }
+@media (max-width:820px){
+  .lab{grid-template-columns:1fr}
+  .panel{border-left:0;border-top:1px solid #222a3b}
+  .stage{aspect-ratio:4/5}
+}
+@media (prefers-reduced-motion: reduce){ *{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <p class="eyebrow">Interdisciplinary working log · 3 rounds</p>
+  <h1>The human in <span class="w">four</span> dimensions</h1>
+  <p class="lead">Nine experts get one brief: show a human being in four dimensions. First they argue about what the fourth dimension even is, then they weigh solutions against each other, and in the end there is a model you can walk around. Two follow-ups reshaped it afterwards: first feedback from the client, then questions in Einstein's spirit.</p>
+  <nav class="toc" aria-label="Sections">
+    <a href="#team">The team</a><a href="#diskussion">Round 1 · Discussion</a><a href="#loesungen">Round 2 · Solutions</a><a href="#nachtrag">Follow-up · Decisions</a><a href="#einstein">Follow-up · Einstein's questions</a><a href="#darstellung">Round 3 · The model</a><a href="../" lang="de" hreflang="de">Deutsch</a>
+  </nav>
+</header>
+
+<section id="team">
+  <div class="sec-head">
+    <p class="eyebrow">Cast</p>
+    <h2>The team</h2>
+    <p>Five disciplines were given. Four characters were added because the goal was out of reach without them: someone to moderate, someone for the geometry, someone for the body and someone to draw the result. And a layperson who forces everyone to stay understandable.</p>
+  </div>
+  <div class="team" id="teamGrid"></div>
+</section>
+
+<section id="diskussion">
+  <div class="sec-head">
+    <p class="eyebrow">Round 1</p>
+    <h2>Discussion</h2>
+    <p>Three questions, in this order, because each builds on the one before.</p>
+  </div>
+  <div id="talk"></div>
+</section>
+
+<section id="loesungen">
+  <div class="sec-head">
+    <p class="eyebrow">Round 2</p>
+    <h2>Proposed solutions</h2>
+    <p>Four approaches were on the table. None of them won on its own.</p>
+  </div>
+  <div class="solutions">
+    <article class="sol">
+      <p class="by">Proposal A · Jonas Feld</p>
+      <h3>The hyper-human</h3>
+      <p>A body with four spatial axes, shown as a rotating shadow like a tesseract.</p>
+      <dl><dt>Pro</dt><dd>Mathematically clean, visually striking.</dd><dt>Con</dt><dd>There is no evidence for a fourth spatial axis. Says something about geometry, nothing about people.</dd></dl>
+      <span class="verdict v-no">rejected · projection technique adopted</span>
+    </article>
+    <article class="sol">
+      <p class="by">Proposal B · Mateo Rível, Ilse Brandner</p>
+      <h3>The time worm</h3>
+      <p>The body as a world tube in spacetime, from birth to death. Every moment is a three-dimensional slice.</p>
+      <dl><dt>Pro</dt><dd>Physically correct, philosophically sound (perdurantism).</dd><dt>Con</dt><dd>To scale, a thread 80 light-years long. Cold without an inner life.</dd></dl>
+      <span class="verdict v-base">framework</span>
+    </article>
+    <article class="sol">
+      <p class="by">Proposal C · Leonie Vogt</p>
+      <h3>The space of experience</h3>
+      <p>The time axis is distorted by subjective experience, and memories connect present and past.</p>
+      <dl><dt>Pro</dt><dd>Shows how a life feels, not just how it runs.</dd><dt>Con</dt><dd>A distorted axis can no longer be measured and mixes two kinds of time.</dd></dl>
+      <span class="verdict v-layer">as a layer, not an axis</span>
+    </article>
+    <article class="sol">
+      <p class="by">Proposal D · Yuki Hasegawa (with reservations)</p>
+      <h3>The fan of possibilities</h3>
+      <p>From the present on, the tube fans out into variants. The past stays a single strand.</p>
+      <dl><dt>Pro</dt><dd>Makes the difference between a fixed past and an open future visible.</dd><dt>Con</dt><dd>Invites the wrong reading "a human in quantum superposition".</dd></dl>
+      <span class="verdict v-base">expanded into a decision tree in the follow-up</span>
+    </article>
+  </div>
+  <div class="decision">
+    <h3>Resolution</h3>
+    <ol>
+      <li><strong>The time worm is the framework.</strong> A human is a four-dimensional tube, and the mirror image is a slice through it.</li>
+      <li><strong>The projection comes from proposal A.</strong> The time axis is rotated smoothly into the depth axis, so you can move from mirror image to worm.</li>
+      <li><strong>Experience stays a layer.</strong> Memories as threads, subjective time as a readout. The axis stays clock time.</li>
+      <li><strong>The future can be switched.</strong> Block universe (one fixed strand) or open fan. The dispute between Rível and Hasegawa is not settled but made operable. In the follow-up the fan becomes a tree that forks at decisions.</li>
+    </ol>
+    <p class="scale">Time axis scale: 1 year of life ≈ 5.5 cm instead of 1 light-year (≈ 9.46 · 10¹⁵ m), compressed by a factor of ≈ 1.7 · 10¹⁷.</p>
+  </div>
+</section>
+
+<section id="nachtrag">
+  <div class="sec-head">
+    <p class="eyebrow">Follow-up · Feedback from the client</p>
+    <h2>The fan becomes a tree</h2>
+    <p>After the first version, feedback came in, and the team rebuilt the fan of possibilities in response.</p>
+  </div>
+  <div id="nachtragTalk"></div>
+</section>
+
+<section id="einstein">
+  <div class="sec-head">
+    <p class="eyebrow">Follow-up 2 · Questions in Einstein's spirit</p>
+    <h2>Who is actually looking?</h2>
+    <p>Einstein is not at the table. The team asked which questions would follow from his work and put them to its own model. What is marked as a quotation is documented, everything else is inference.</p>
+  </div>
+  <div id="einsteinTalk"></div>
+
+  <div class="reframe">
+    <p class="eyebrow">New question</p>
+    <p class="old">Show a human being in four dimensions.</p>
+    <p class="new">What about a human stays the same no matter who is looking, and what is only perspective?</p>
+    <div class="inv-grid">
+      <div class="i"><h4>Invariant · the same for everyone</h4><ul>
+        <li>the world line, the tube itself</li>
+        <li>proper time along that line</li>
+        <li>the order of events that cause each other</li>
+        <li>the body's proper length, measured in its rest frame</li>
+        <li>who is older when the twins meet again</li></ul></div>
+      <div class="r"><h4>Relative · perspective</h4><ul>
+        <li>the present, and what counts as simultaneous</li>
+        <li>lengths and durations measured from outside</li>
+        <li>distance travelled, for example around the Sun</li>
+        <li>where the tube sits in a coordinate system</li></ul></div>
+    </div>
+    <p class="note">Changes to the model: the present can be tilted, a travelling twin shows proper time, a light cone bounds the knowledge horizon, and every readout carries a tag <span class="tg inv" style="margin:0">inv</span> or <span class="tg rel" style="margin:0">rel</span>.</p>
+  </div>
+
+  <figure class="scale-fig">
+    <div class="svgwrap">
+    <svg viewBox="0 0 560 300" role="img" aria-label="Light cone at true scale: two diagonals at 45 degrees, a human's world line as a vertical line in the middle">
+      <polygon class="sv-cone" points="280,150 140,10 420,10"/>
+      <polygon class="sv-cone" points="280,150 140,290 420,290"/>
+      <line class="sv-ax" x1="40" y1="150" x2="530" y2="150"/>
+      <line class="sv-wl" x1="280" y1="10" x2="280" y2="290"/>
+      <circle cx="280" cy="150" r="3.5" fill="var(--warm)"/>
+      <text class="sv-tb" x="288" y="143">Now</text>
+      <text class="sv-tb" x="296" y="40">Future cone</text>
+      <text class="sv-tb" x="296" y="272">Past cone</text>
+      <text class="sv-t" x="48" y="90">elsewhere</text>
+      <text class="sv-t" x="452" y="90">elsewhere</text>
+      <text class="sv-t" x="400" y="168">1 light-year ≙ 140 px</text>
+      <text class="sv-t" x="48" y="168">1 year ≙ 140 px</text>
+    </svg>
+    </div>
+    <figcaption>The light cone at true scale, one year of time as long as one light-year of space. The vertical line is the human. Drawn honestly, at half a metre of body width it would be about 10⁻¹⁴ pixels wide, so invisible. In the model below the cone is therefore only schematic: time and space are compressed by different amounts there.</figcaption>
+  </figure>
+</section>
+
+<section id="darstellung">
+  <div class="sec-head">
+    <p class="eyebrow">Round 3</p>
+    <h2>The model</h2>
+    <p>A life from 0 to 80 as a tube in spacetime. Drag the image to rotate the view. The "4D rotation" slider tips time into space. Beyond the present the tube forks at every open decision; behind it, the paths not taken remain as fading traces.</p>
+  </div>
+
+  <div class="lab">
+    <div class="stage" id="stage" role="img" aria-label="Rotatable, sliceable model of a human as a tube through spacetime, from birth to age 80">
+      <canvas id="cv"></canvas>
+      <div class="badge" id="badge">Slice at t = 35 years</div>
+      <div class="hint">drag = rotate</div>
+    </div>
+    <div class="panel">
+      <div class="modes" role="group" aria-label="View">
+        <button class="btn" id="mSlice" aria-pressed="false">Mirror</button>
+        <button class="btn" id="mOver" aria-pressed="false">Overlay</button>
+        <button class="btn" id="mWorm" aria-pressed="true">Time worm</button>
+      </div>
+      <label for="rNow">Now (slice) <b id="vNow">35 years</b>
+        <input type="range" id="rNow" min="0" max="80" step="0.5" value="35"></label>
+      <div><div class="agebar"></div><div class="agescale"><span>Birth</span><span>40</span><span>80</span></div></div>
+      <label for="rTheta">4D rotation (time → depth) <b id="vTheta">90°</b>
+        <input type="range" id="rTheta" min="0" max="90" step="1" value="90"></label>
+      <label for="rBeta">Speed of observer / twin <b id="vBeta">0.80 c</b>
+        <input type="range" id="rBeta" min="0" max="0.95" step="0.01" value="0.8"></label>
+      <div class="checks">
+        <label><input type="checkbox" id="cMem" checked> Memory threads</label>
+        <label><input type="checkbox" id="cFan" checked> Knowledge horizon (decision tree)</label>
+        <label><input type="checkbox" id="cCone" checked> Light cone (schematic)</label>
+        <label><input type="checkbox" id="cObs"> An observer's present</label>
+        <label><input type="checkbox" id="cTwin"> Travelling twin (age 30–50)</label>
+        <label><input type="checkbox" id="cSkin" checked> Tube surface</label>
+        <label><input type="checkbox" id="cSpin"> Rotate slowly</label>
+      </div>
+      <button class="btn" id="play">Play a life</button>
+      <dl class="readout">
+        <dt>Height<span class="tg inv">inv</span></dt><dd id="oH">–</dd>
+        <dt>Head : body</dt><dd id="oHead">–</dd>
+        <dt>Proper time<span class="tg inv">inv</span></dt><dd id="oTau">–</dd>
+        <dt>Length in c·t<span class="tg inv">inv</span></dt><dd id="oCt">–</dd>
+        <dt>Distance around the Sun<span class="tg rel">rel</span></dt><dd id="oSun">–</dd>
+        <dt>Present offset across shoulders<span class="tg rel">rel</span></dt><dd id="oObs">–</dd>
+        <dt>Twin on return<span class="tg inv">inv</span></dt><dd id="oTwin">–</dd>
+        <dt>Subjectively lived*<span class="tg mod">model</span></dt><dd id="oSub">–</dd>
+        <dt>Decisions made</dt><dd id="oPast">–</dd>
+        <dt>Open futures</dt><dd id="oFut">–</dd>
+      </dl>
+      <p style="color:var(--stage-muted);font-size:.66rem;line-height:1.5">* Janet's law, logarithmic: share of the felt life lived so far, relative to 80 years. A model, not a measurement.</p>
+    </div>
+  </div>
+
+  <div class="decisions">
+    <h3>Decisions</h3>
+    <p class="intro">Each row is a fork. If it lies before the present, it has been made: click another option to play out what would have happened. If it lies after, it is open: clicking an option marks your plan, and that branch glows brighter. The sample life is invented, so feel free to add your own decisions.</p>
+    <ol class="dec-list" id="decList"></ol>
+    <form id="decForm" novalidate>
+      <label for="fAge">Age<input id="fAge" type="number" min="1" max="78" step="1" value="45"></label>
+      <label for="fTitle">Decision<input id="fTitle" type="text" placeholder="e.g. buy a house" maxlength="40"></label>
+      <label for="fOpts">Options, comma-separated<input id="fOpts" type="text" placeholder="yes, no, later" maxlength="60"></label>
+      <button class="add" type="submit">Add fork</button>
+      <p class="formmsg" id="fMsg" hidden></p>
+    </form>
+  </div>
+
+  <div class="legend">
+    <div><b>The tube</b><span>Each slice is the body at one age, one every two years. The fine lines connect head, hands and feet across time.</span><span class="src">Rível · Brandner</span></div>
+    <div><b>The shape</b><span>Head share from about 1/4 at birth to about 1/8, growth until a little past 20, from 55 slight shrinking and stooping.</span><span class="src">Okafor</span></div>
+    <div><b>Mirror / Overlay / Time worm</b><span>At 0° time disappears: you see only the current slice, or all ages on top of each other. At 90° time lies in the depth axis.</span><span class="src">Feld · Castell</span></div>
+    <div><b>Memory threads</b><span>From the present back to formative events. Nothing before age 3 (infantile amnesia), stronger between 10 and 30 (reminiscence bump).</span><span class="src">Vogt</span></div>
+    <div><b>Decision tree</b><span>After the present the tube splits at every open decision (diamond). Before it, each fork has collapsed into one strand, and the other branches fade after about 14 years. These are open possibilities, not quantum superposition.</span><span class="src">Hasegawa · Vogt · Castell</span></div>
+    <div><b>Tilted present</b><span>For an observer moving sideways, different events are simultaneous. Their slice through the tube is oblique: one side of the body younger than the other. Exaggerated to years in the image, nanoseconds in reality.</span><span class="src">Rível · Feld</span></div>
+    <div><b>Travelling twin</b><span>Leaves at 30 and returns on your 50th birthday. Their clock ran slower, their colour lags behind, and they are younger when you meet again. The sideways swing is exaggerated.</span><span class="src">Rível · Okafor</span></div>
+    <div><b>Light cone</b><span>Forward from the present: what you can still reach. Backward: what could have reached you. The decision tree lies inside it. Schematic here, true scale in follow-up 2.</span><span class="src">Feld · Hasegawa</span></div>
+    <div><b>Colour</b><span>Amber at birth, through rose and violet to indigo at 80. Colour is the fourth coordinate.</span><span class="src">Castell</span></div>
+  </div>
+
+  <p class="closing">Theo Brenner, at the end: "Tomorrow I'll show my class the slider at zero and say: this is you today. And then I'll turn it to ninety."</p>
+</section>
+</div>
+
+
+<script>
+const TEAM = [
+  {id:"IB",n:"Ilse Brandner",f:"Philosopher of science",h:200,x:true,r:"Moderates, keeps the terms clean, brings in endurantism and perdurantism."},
+  {id:"MR",n:"Mateo Rível",f:"Relativity physicist",h:225,r:"Minkowski spacetime, world lines, proper time."},
+  {id:"YH",n:"Yuki Hasegawa",f:"Quantum physicist",h:265,r:"Checks what quantum theory can and cannot deliver."},
+  {id:"JF",n:"Jonas Feld",f:"Mathematician, geometry",h:170,x:true,r:"Dimensions, projections, tesseract, Flatland."},
+  {id:"KA",n:"Konrad Albrecht",f:"Etymologist",h:30,r:"Where words come from and what they give away."},
+  {id:"LV",n:"Leonie Vogt",f:"Cognitive psychologist",h:330,r:"Time perception, memory, the shape of recollection."},
+  {id:"AO",n:"Amara Okafor",f:"Developmental & cell biologist",h:140,x:true,r:"Growth, proportions, cell renewal."},
+  {id:"RC",n:"Rina Castell",f:"Visualisation designer",h:10,x:true,r:"Turns the resolution into an image you can operate."},
+  {id:"TB",n:"Theo Brenner",f:"Primary school teacher, the layperson",h:50,x:true,r:"Asks the simple questions everyone else skips."}
+];
+const T = Object.fromEntries(TEAM.map(m=>[m.id,m])); T.HS={id:"HS",n:"Hans",f:"Client",h:0};
+const TALK = [
+ {title:"Which fourth dimension?", turns:[
+  ["IB","Our brief reads: a human being in four dimensions. Before anyone draws, we need to settle which fourth dimension is meant. I see at least two readings."],
+  ["JF","Mathematically, a dimension is just an independent direction you can measure in. Four spatial axes x, y, z, w are formally no problem; the tesseract is the best-known example. A human extending in w would be a hyper-body of which we only see shadows."],
+  ["MR","But there is no evidence for a fourth spatial axis. What does exist is spacetime. Since Minkowski in 1908, space and time form a single four-dimensional continuum. A human in it is not a figure but a world tube: every atom of your body traces a world line."],
+  ["KA","A word on the word. Dimension comes from Latin dimensio, \"a measuring\", from dimetiri, \"to measure out\". Originally a dimension is not a mysterious world but a direction in which you measure. That backs Jonas. And the German word for time, Zeit, Old High German zīt, is linked to a root meaning \"to divide\". Time is what has been portioned off."],
+  ["TB","For my nine-year-olds: does that mean the fourth dimension is simply time?"],
+  ["MR","In physics, yes, with a catch. To give the time axis the same unit as space, you multiply it by the speed of light. One year then becomes one light-year long. A forty-year-old is about 40 light-years long in the time direction and half a metre wide. An absurdly thin thread."],
+  ["RC","That's our first design problem right there. To scale, you see only a line. We'll have to compress the time axis and say so openly."]
+ ]},
+ {title:"What belongs to a human?", turns:[
+  ["AO","When we pull the body through time, it changes not just size but shape. In a newborn the head is about a quarter of body length, in an adult about an eighth. And the material is exchanged: the body replaces roughly 330 billion cells a day. Still, \"a new person every seven years\" is wrong. Many neurons of the cerebral cortex and the core of the eye lens stay for life."],
+  ["IB","That brings us to the ship of Theseus. Endurantism says: you are wholly present at every moment. Perdurantism says: you are the whole worm, and what stands in the mirror is a temporal part of you. Our brief almost forces the second view."],
+  ["KA","A nice contradiction on the side: individual means \"the indivisible\". In the spacetime picture a human is exactly what can be cut into slices. And person goes back to persona, the theatre mask. The slice we see is the mask."],
+  ["LV","I'm missing the inside view. The worm is physically uniform; experience is not. Time feels faster as we age. A 19th-century model, Janet's law, says a year feels as long as its share of the life lived so far. Calculated logarithmically, a twenty-year-old has subjectively already lived about two thirds of an eighty-year life. That's a model, not a measurement."],
+  ["LV","And memory reaches back unevenly. Almost nothing remains from before age three; that's infantile amnesia. Between roughly 10 and 30 we remember disproportionately much, the reminiscence bump."],
+  ["TB","So memories connect today's slice with old slices?"],
+  ["LV","That's exactly how I'd draw it: as threads reaching back from the present, with different strengths."],
+  ["YH","I have to step on the brakes before anyone builds in quantum esotericism. A human body is not in a superposition. Decoherence destroys such states in warm, large objects unimaginably fast. What I can contribute: the past is fixed, the future, from our point of view, is not. If we draw the future as a fan, then explicitly as an image of open possibilities."],
+  ["MR","Relativity rather suggests the block universe: the future exists just as much as the past. Yuki and I have been arguing about that for years."],
+  ["IB","Then we don't settle the dispute; we make it operable: a fixed strand or an open fan."]
+ ]},
+ {title:"How do we make it visible?", turns:[
+  ["JF","The tool is projection. In Abbott's Flatland from 1884, a sphere falls through the plane, and the Flatlanders see a point that grows into a circle and vanishes again. We are the Flatlanders of time: we only ever see a human as a slice. To show more, we rotate the time axis into a spatial axis, specifically in the plane of depth and time."],
+  ["RC","There are precedents: Muybridge's sequential photographs, Duchamp's \"Nude Descending a Staircase\" from 1912. Both show motion as a row of phases. We make it spatial and rotatable. The viewer has to perform the transition from mirror image to worm themselves, or they won't believe it."],
+  ["AO","And the shape has to be right: proportions by age, a little smaller and slightly stooped in old age."],
+  ["TB","I want to be able to read off somewhere where \"I\" am right now."],
+  ["IB","Then we have enough for proposals."]
+ ]}
+];
+const NACHTRAG={title:"Every decision is a fork", tag:"Follow-up", turns:[
+  ["HS","I like the idea of the fan of possibilities, because everyone keeps making decisions that change their future."],
+  ["RC","Then we stop spreading the future randomly over three variants. We split it exactly where decisions lie. The fan becomes a tree, and every fork gets a diamond and a name."],
+  ["LV","That fits the psychology. People think counterfactually all the time, \"what if\". Gilovich and Medvec showed in the nineties that in the short term people regret what they did, in the long term what they didn't do. So the roads not taken should stay visible, but fade."],
+  ["YH","To defend physics' honour once more: a decision in the brain is a classical process, not a quantum measurement that splits worlds. The tree shows what is open from your point of view. That's honest, and it's quite enough."],
+  ["MR","In the block universe there would be only one branch. But even there nobody knows in advance which one. We keep the switch."],
+  ["JF","Geometrically it gets interesting because the branches multiply. Three decisions with two options each already make eight futures. To keep it readable, later forks move closer together, and we show at most the next four."],
+  ["TB","And once I've decided, the tree is gone at that point?"],
+  ["IB","That's exactly the resolution. As soon as the present passes a fork, it collapses into one strand and the other branches become ghost paths. Ahead, the tree stays open. And anyone can enter their own decisions."]
+]};
+const EINSTEIN=[
+ {title:"Whose present?", tag:"Question 1 of 4 · after Einstein", turns:[
+  ["MR","Our slider assumes one present for everyone. That's been outdated since 1905. For someone moving relative to you, different events are simultaneous. They slice your tube at an angle."],
+  ["JF","Geometrically that means the slicing plane tilts. At 80 percent of the speed of light, a good nanosecond lies between your shoulders in their present. So that you can see anything at all, we exaggerate it to years in the image and say so."],
+  ["TB","So for them I'm younger on one side than on the other?"],
+  ["MR","In their slice, yes. What they see with their eyes is something else again, because light takes time to travel. But what exists simultaneously for them is an oblique slice."],
+  ["IB","That turns the present from a fact into a perspective. The question \"Who am I now?\" loses its solid ground."]
+ ]},
+ {title:"How long is a life, and by whose clock?", tag:"Question 2 of 4 · after Einstein", turns:[
+  ["MR","Proper time depends on the path. If a twin travels at 80 percent of the speed of light for 20 Earth years out and back, only 12 years pass for them. That's not a trick of arithmetic but measured physics."],
+  ["AO","And the body follows its own clock. Cell division, ageing and metabolism all run in proper time."],
+  ["YH","On small scales this has long been measured. Astronauts on the ISS age a few milliseconds less per half year, and optical atomic clocks show the effect of gravity across a height difference of about 30 centimetres."],
+  ["RC","Then the model gets a travelling twin as a second line. Their colour lags behind, and when you meet again they are visibly younger."]
+ ]},
+ {title:"Is the future open?", tag:"Question 3 of 4 · after Einstein", turns:[
+  ["IB","This is the hardest objection to the decision tree. A documented quotation: after the death of his friend Michele Besso in 1955, Einstein wrote that for believing physicists the distinction between past, present and future has \"only the significance of a stubbornly persistent illusion\"."],
+  ["MR","That's my position, just better phrased."],
+  ["YH","A block universe doesn't make the tree wrong, only more modest. It then shows not what the world leaves open but what we don't know. Whether the world is fixed at the smallest scales is still undecided."],
+  ["LV","For experience it changes little. Deciding feels open, and we act on that feeling. Einstein himself liked to cite Schopenhauer: a man can do what he wants, but not want what he wants."],
+  ["JF","And the tree gets a hard boundary: the light cone. Only what lies in the future cone can be influenced from your present at all. Everything beside it is neither future nor past for you, but \"elsewhere\"."],
+  ["IB","Resolution: the tree stays, is now called the knowledge horizon, and sits inside the cone."]
+ ]},
+ {title:"What is invariant?", tag:"Question 4 of 4 · after Einstein", turns:[
+  ["KA","On the word: invariant means \"unchanging\", relative comes from Latin relatus, \"referred back\". It is reported that Einstein found the name theory of relativity unfortunate and would rather have spoken of a theory of invariants. He cared about what stays."],
+  ["MR","For a human, what stays is: the world line, proper time along that line and the order of events that cause each other. Perspective covers the present and all distances and durations measured from outside."],
+  ["LV","That ennobles the memory threads. They connect events that are causally linked, and every observer sees their order the same way."],
+  ["TB","So the most important thing about me is precisely what everyone agrees on."],
+  ["IB","Which is why we change the question."]
+ ]}
+];
+function av(m,small){return `<div class="av" style="--h:${m.h}" aria-hidden="true">${m.id}</div>`}
+document.getElementById('teamGrid').innerHTML = TEAM.map(m=>`<div class="member">${av(m)}<div><strong>${m.n}${m.x?'<span class="tag">added</span>':''}</strong><span class="fach">${m.f}</span><p>${m.r}</p></div></div>`).join('');
+const renderBlock=(b,i,N)=>`<div class="block"><h3>${b.title}<span>${b.tag||`Frage ${i+1} von ${N}`}</span></h3>${b.turns.map(([id,t])=>{const m=T[id];return `<div class="turn${id==='TB'?' lay':''}">${av(m)}<div><div class="who">${m.n}<small>${m.f}</small></div><p>${t}</p></div></div>`}).join('')}</div>`;
+document.getElementById('talk').innerHTML=TALK.map((b,i)=>renderBlock(b,i,TALK.length)).join('');
+document.getElementById('nachtragTalk').innerHTML=renderBlock(NACHTRAG,0,1);
+document.getElementById('einsteinTalk').innerHTML=EINSTEIN.map((b,i)=>renderBlock(b,i,4)).join('');
+
+/* ---------- 4D model ---------- */
+const cv=document.getElementById('cv'), ctx=cv.getContext('2d'), stage=document.getElementById('stage');
+const S={now:35,theta:90,thetaT:90,yaw:1.0,pitch:0.55,mem:true,fan:true,skin:true,spin:false,sliceOnly:false,playing:false,beta:0.8,obs:false,twin:false,cone:true};
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sm=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
+function body(a){
+  let H=0.50+1.25*(1-Math.exp(-a/5.5)); if(a>55) H-=0.0013*(a-55);
+  const s=sm(a/20);
+  const hh=(0.25-0.125*s)*H, R=hh*0.48, legs=(0.34+0.13*s)*H, neck=0.03*H;
+  const torso=H-hh-legs-neck, sw=(0.085+0.035*s)*H, hw=0.055*H, arm=(0.36+0.08*s)*H;
+  const top=legs+torso, py=legs*0.98;
+  const stoop=a>58?Math.min(1,(a-58)/22)*0.28:0;
+  const J={
+    fL:[-hw*0.9,0,0], fR:[hw*0.9,0,0], kL:[-hw*0.85,legs*0.5,0.01], kR:[hw*0.85,legs*0.5,0.01],
+    hL:[-hw,legs,0], hR:[hw,legs,0], pel:[0,legs,0], chest:[0,top,0],
+    sL:[-sw,top-0.02*H,0], sR:[sw,top-0.02*H,0],
+    eL:[-sw-0.06*arm,top-0.02*H-arm*0.48,0.02], eR:[sw+0.06*arm,top-0.02*H-arm*0.48,0.02],
+    wL:[-sw-0.12*arm,top-0.02*H-arm*0.95,0.05], wR:[sw+0.12*arm,top-0.02*H-arm*0.95,0.05],
+    nk:[0,top+neck,0], hc:[0,top+neck+R,0]
+  };
+  if(stoop){const c=Math.cos(stoop),sn=Math.sin(stoop);
+    for(const k in J){const p=J[k]; if(p[1]>py+0.001){const dy=p[1]-py,dz=p[2]; p[1]=py+dy*c-dz*sn; p[2]=dy*sn+dz*c;}}}
+  for(const k in J) J[k][1]-=0.88;
+  return {J,R,H,hh};
+}
+const SEG=[["fL","kL"],["kL","hL"],["fR","kR"],["kR","hR"],["hL","hR"],["pel","chest"],["sL","sR"],["sL","eL"],["eL","wL"],["sR","eR"],["eR","wR"],["chest","nk"]];
+const wOf=a=>(a-40)/40*2.6;
+const hue=a=>(35-165*(a/80)+360)%360;
+const col=(a,al,l=64)=>`hsla(${hue(a)},${a<20?82:65}%,${l}%,${al})`;
+const EVENTS=[[3,"first memory",0.5],[6,"first day of school",0.6],[13,"puberty",0.7],[17,"first love",1],[21,"moving out",0.9],[26,"first job",0.8],[33,"child",1],[47,"loss",0.85],[61,"retirement",0.6]];
+const DEF_DEC=[
+ {a:19,t:"University or apprenticeship",o:["university","apprenticeship"],p:1},
+ {a:28,t:"Stay or move away",o:["stay","to the city","abroad"],p:0},
+ {a:41,t:"Change jobs",o:["stay","switch"],p:null},
+ {a:52,t:"Go self-employed",o:["yes","no"],p:null},
+ {a:63,t:"Retirement",o:["early","regular"],p:null}];
+let DEC; try{DEC=JSON.parse(localStorage.getItem('m4d-dec-en'))}catch(e){}
+if(!Array.isArray(DEC)) DEC=JSON.parse(JSON.stringify(DEF_DEC));
+const saveDec=()=>{try{localStorage.setItem('m4d-dec-en',JSON.stringify(DEC))}catch(e){}};
+const K0=0.85, GHOST=14;
+const ramp=x=>sm(x/7);
+const futureDecs=()=>DEC.filter(d=>d.a>S.now).sort((x,y)=>x.a-y.a).slice(0,4);
+const pastDecs=()=>DEC.filter(d=>d.a<=S.now);
+function combos(fd){let r=[[]];for(const d of fd){const n=[];for(const c of r)for(let i=0;i<d.o.length;i++)n.push([...c,i]);r=n}return r}
+function offF(a,fd,c,sF){let x=0;fd.forEach((d,i)=>{if(a>d.a)x+=(c[i]-(d.o.length-1)/2)*K0*Math.pow(0.58,i)*ramp(a-d.a)});return x*sF}
+function diamond(q,r,fill){ctx.beginPath();ctx.moveTo(q[0],q[1]-r);ctx.lineTo(q[0]+r,q[1]);ctx.lineTo(q[0],q[1]+r);ctx.lineTo(q[0]-r,q[1]);ctx.closePath();ctx.fillStyle=fill;ctx.fill()}
+function headAt(a,ox){const b=body(a),J=b.J;return P([J.hc[0]+ox,J.hc[1]+b.R*1.6,J.hc[2]],wOf(a))}
+function line(k,a0,a1,offFn,alFn,dash){let prev=null;ctx.setLineDash(dash?[2,4]:[]);
+  const st=[a0];for(let a=Math.floor(a0)+1;a<a1;a++)st.push(a);st.push(a1);
+  for(const a of st){const J=body(a).J;const q=P([J[k][0]+offFn(a),J[k][1],J[k][2]],wOf(a));
+    if(prev){ctx.strokeStyle=col(a,alFn(a));ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(prev[0],prev[1]);ctx.lineTo(q[0],q[1]);ctx.stroke()}prev=q}
+  ctx.setLineDash([])}
+const KOBS=60, TW0=30, TW1=50, RK=0.045;
+const gam=()=>Math.sqrt(1-S.beta*S.beta);
+function twinAge(a){if(a<=TW0)return a;const g=gam();if(a<TW1)return TW0+(a-TW0)*g;return TW0+(TW1-TW0)*g+(a-TW1)}
+function twinOff(a){if(a<=TW0)return 0;const m=(TW0+TW1)/2;const bump=a<TW1?(1-Math.abs(a-m)/(m-TW0))*0.9*S.beta:0;return -(0.55*sm((a-TW0)/2.5)+bump)}
+function drawTwin(sF){
+  let prev=null;
+  for(let a=TW0;a<=80;a+=0.5){const ta=twinAge(a),b=body(ta),q=P([b.J.hc[0]+twinOff(a)*sF,b.J.hc[1],b.J.hc[2]],wOf(a));
+    if(prev){ctx.strokeStyle=col(ta,0.55);ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(prev[0],prev[1]);ctx.lineTo(q[0],q[1]);ctx.stroke()}prev=q}
+  for(let a=TW0+5;a<=80;a+=5){const ta=twinAge(a),b=body(ta),w=wOf(a),o=twinOff(a)*sF,pts={};
+    for(const k in b.J){const p=b.J[k];pts[k]=P([p[0]+o,p[1],p[2]],w)}
+    ctx.strokeStyle=col(ta,a<=TW1?0.42:0.22);ctx.lineWidth=1;ctx.beginPath();for(const [x,y] of SEG){ctx.moveTo(pts[x][0],pts[x][1]);ctx.lineTo(pts[y][0],pts[y][1])}ctx.stroke()}
+  if(S.theta>25){const qa=headAt(TW0+2,twinOff(TW0+2)*sF);label('Twin departs',qa[0]+6,qa[1]-6,'rgba(221,227,240,.85)');
+    const qb=headAt(TW1,twinOff(TW1)*sF);label('Reunion: you '+TW1+', twin '+fmt(twinAge(TW1),1),qb[0]+6,qb[1]-8,'rgba(221,227,240,.95)')}
+}
+function drawCone(now){
+  const hc=body(now).J.hc;
+  for(const dir of [1,-1]){
+    let last=null;
+    for(let k=1;k<=3;k++){const da=k*5,a=now+dir*da;if(a<0||a>80)break;const r=da*RK;ctx.strokeStyle=`rgba(255,214,150,${0.34-k*0.07})`;ctx.lineWidth=1;ctx.beginPath();
+      for(let i=0;i<=40;i++){const t=i/40*Math.PI*2;const q=P([hc[0]+Math.cos(t)*r,hc[1]+Math.sin(t)*r,hc[2]],wOf(a));i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])}ctx.stroke();last=[a,r]}
+    if(!last)continue;
+    const ap=P(hc,wOf(now));
+    for(let i=0;i<4;i++){const t=i*Math.PI/2;const q=P([hc[0]+Math.cos(t)*last[1],hc[1]+Math.sin(t)*last[1],hc[2]],wOf(last[0]));ctx.strokeStyle='rgba(255,214,150,.22)';ctx.beginPath();ctx.moveTo(ap[0],ap[1]);ctx.lineTo(q[0],q[1]);ctx.stroke()}
+    if(S.theta>25){const q=P([hc[0],hc[1]+last[1],hc[2]],wOf(last[0]));label(dir>0?'Future cone':'Past cone',q[0]+6,q[1]-4,'rgba(255,214,150,.8)')}
+  }
+}
+function drawObs(now){
+  const J0=body(now).J, ageAt=x=>Math.max(0,Math.min(80,now+KOBS*S.beta*x));
+  const corners=[[-0.4,-0.95],[0.4,-0.95],[0.4,1.15],[-0.4,1.15]].map(([x,y])=>P([x,y,0],wOf(ageAt(x))));
+  ctx.beginPath();corners.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.closePath();
+  ctx.fillStyle='rgba(140,220,255,.07)';ctx.fill();ctx.strokeStyle='rgba(140,220,255,.35)';ctx.lineWidth=1;ctx.stroke();
+  const pts={};for(const k in J0){const ak=ageAt(J0[k][0]);pts[k]=P(body(ak).J[k],wOf(ak))}
+  ctx.strokeStyle='rgba(140,220,255,.95)';ctx.lineWidth=1.8;ctx.beginPath();for(const [x,y] of SEG){ctx.moveTo(pts[x][0],pts[x][1]);ctx.lineTo(pts[y][0],pts[y][1])}ctx.stroke();
+  const b=body(now);ctx.beginPath();for(let i=0;i<=24;i++){const t=i/24*Math.PI*2,x=Math.cos(t)*b.R*0.82,ak=ageAt(x),bb=body(ak);const q=P([x,bb.J.hc[1]+Math.sin(t)*bb.R,0],wOf(ak));i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])}ctx.stroke();
+  const q=corners[3];label('Observer\'s present (v = '+fmt(S.beta,2)+' c, exaggerated)',q[0]+6,q[1]-4,'rgba(140,220,255,.95)');
+  if(S.beta>0.05){const qa=P(J0.sL,wOf(ageAt(J0.sL[0]))),qb=P(J0.sR,wOf(ageAt(J0.sR[0])));label(fmt(ageAt(J0.sL[0]),0)+' y',qa[0]-34,qa[1]+14,'rgba(140,220,255,.85)');label(fmt(ageAt(J0.sR[0]),0)+' y',qb[0]+6,qb[1]+14,'rgba(140,220,255,.85)')}
+}
+let PL=[];
+function label(t,x,y,fill){const w=ctx.measureText(t).width;if(PL.some(r=>x<r[0]+r[2]+4&&x+w+4>r[0]&&Math.abs(y-r[1])<13))return;PL.push([x,y,w]);ctx.fillStyle=fill;ctx.fillText(t,x,y)}
+let W=0,Hh=0,dpr=1;
+function resize(){const r=stage.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=r.width;Hh=r.height;cv.width=W*dpr;cv.height=Hh*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+new ResizeObserver(resize).observe(stage); resize();
+
+function P(p,w){
+  const th=S.theta*Math.PI/180, cT=Math.cos(th), sT=Math.sin(th);
+  let [x,y,z]=p;
+  const z1=z*cT+w*sT;
+  const cY=Math.cos(S.yaw),sY=Math.sin(S.yaw),cP=Math.cos(S.pitch),sP=Math.sin(S.pitch);
+  const x2=x*cY+z1*sY, z2=-x*sY+z1*cY;
+  const y3=y*cP-z2*sP, z3=y*sP+z2*cP;
+  const sc=Math.min(W,Hh)/(2.4+1.7*sT), d=40, f=sc*d/(d+z3);
+  return [W/2+x2*f, Hh*0.56-y3*f, f];
+}
+function drawFig(a,alpha,lw,offX=0,dash=false){
+  const {J,R}=body(a), w=wOf(a), pts={};
+  for(const k in J){const p=J[k];pts[k]=P([p[0]+offX,p[1],p[2]],w)}
+  ctx.strokeStyle=col(a,alpha); ctx.lineWidth=lw; ctx.setLineDash(dash?[3,4]:[]);
+  ctx.beginPath(); for(const [a1,b1] of SEG){ctx.moveTo(pts[a1][0],pts[a1][1]);ctx.lineTo(pts[b1][0],pts[b1][1])} ctx.stroke();
+  ctx.beginPath(); const hc=J.hc;
+  for(let i=0;i<=20;i++){const t=i/20*Math.PI*2;const q=P([hc[0]+offX+Math.cos(t)*R*0.82,hc[1]+Math.sin(t)*R,hc[2]],w); i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])}
+  ctx.stroke(); ctx.setLineDash([]);
+  return pts;
+}
+const SKIN=["hc","wL","wR","fL","fR","pel"];
+function frame(){
+  if(S.spin&&!reduce) S.yaw+=0.003;
+  S.theta+= (S.thetaT-S.theta)*0.12; if(Math.abs(S.thetaT-S.theta)<0.05) S.theta=S.thetaT;
+  if(S.playing){S.now+=0.12; if(S.now>=80){S.now=80;S.playing=false;playBtn.textContent='Play a life'} syncNow()}
+  ctx.clearRect(0,0,W,Hh);
+  ctx.fillStyle='#0C111D'; ctx.fillRect(0,0,W,Hh);
+  // time axis
+  const a0=P([0,-0.9,0],wOf(0)), a1=P([0,-0.9,0],wOf(80));
+  if(S.theta>3&&!S.sliceOnly){ctx.strokeStyle='rgba(138,148,171,.35)';ctx.lineWidth=1;ctx.setLineDash([2,5]);ctx.beginPath();ctx.moveTo(a0[0],a0[1]);ctx.lineTo(a1[0],a1[1]);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle='rgba(138,148,171,.8)';ctx.font='11px "JetBrains Mono", monospace';ctx.fillText('t = 0',a0[0]-14,a0[1]+16);ctx.fillText('t = 80 y',a1[0]-20,a1[1]+16)}
+  ctx.globalCompositeOperation='lighter';
+  const now=S.now; PL=[];
+  if(!S.sliceOnly){
+    // tube surface
+    const sF=Math.max(0.15,Math.sin(S.theta*Math.PI/180)), labels=S.theta>25;
+    ctx.font='11px "JetBrains Mono", monospace';
+    if(S.skin&&now>0) for(const k of SKIN) line(k,0,now,()=>0,()=>0.22,false);
+    for(let a=0;a<now-0.9;a+=2) drawFig(a,0.32,1);
+    for(const d of pastDecs()){ const p=d.p??0;
+      for(let c=0;c<d.o.length;c++){ if(c===p) continue;
+        const end=Math.min(80,d.a+GHOST), ox=a=>(c-p)*K0*ramp(a-d.a)*sF, fade=a=>Math.max(0,1-(a-d.a)/GHOST);
+        line("hc",d.a,end,ox,a=>0.3*fade(a),true);
+        for(let a=d.a+4;a<end;a+=4) drawFig(a,0.15*fade(a),1,ox(a),true);
+        if(labels){const aa=Math.min(end,d.a+6);const q=headAt(aa,ox(aa));label(d.o[c],q[0]+4,q[1]-4,'rgba(138,148,171,.8)')}
+      }
+      const q=headAt(d.a,0); diamond(q,4.5,'rgba(240,236,255,.85)');
+      if(labels) label(d.t+': '+d.o[p],q[0]+8,q[1]-8,'rgba(221,227,240,.9)');
+    }
+    const fd=futureDecs();
+    const cs=S.fan?combos(fd):[fd.map(d=>d.p??0)];
+    const anyPlan=fd.some(d=>d.p!=null);
+    const baseA=S.fan?Math.max(0.07,0.34/Math.sqrt(cs.length)):0.22;
+    for(const c of cs){
+      const planned=anyPlan&&fd.every((d,i)=>d.p==null||d.p===c[i]);
+      const al=Math.min(0.6,baseA*(planned?2.4:1)), ox=a=>offF(a,fd,c,sF);
+      line("hc",now,80,ox,()=>al,false); line("pel",now,80,ox,()=>al*0.6,false);
+      for(let a=Math.ceil((now+1.5)/4)*4;a<=80;a+=4) drawFig(a,al,1,ox(a),true);
+    }
+    fd.forEach((d,i)=>{ const seen=new Set();
+      for(const c of cs){ const key=c.slice(0,i).join(); if(seen.has(key)) continue; seen.add(key);
+        const q=headAt(d.a,offF(d.a,fd,c,sF)); diamond(q,i===0?5:3.5,col(d.a,0.95,74));
+        if(labels&&seen.size===1) label(d.t+(i===0?' ?':''),q[0]+8,q[1]-8,'rgba(221,227,240,.95)');
+        if(labels&&i===0&&S.fan) d.o.forEach((o,j)=>{const cc=c.slice();cc[0]=j;const aa=Math.min(80,d.a+7);const qq=headAt(aa,offF(aa,fd,cc,sF));label(o,qq[0]+4,qq[1]-4,col(aa,0.95,76))});
+      }
+    });
+  }
+  if(!S.sliceOnly){ const sF2=Math.max(0.15,Math.sin(S.theta*Math.PI/180)); ctx.font='11px "JetBrains Mono", monospace';
+    if(S.cone) drawCone(now);
+    if(S.twin) drawTwin(sF2); }
+  if(S.obs){ ctx.font='11px "JetBrains Mono", monospace'; drawObs(now); }
+  // present slice
+  ctx.shadowColor=col(now,0.9,70); ctx.shadowBlur=14;
+  const nowPts=drawFig(now,1,2.4);
+  ctx.shadowBlur=0;
+  // memory threads
+  if(S.mem&&!S.sliceOnly){
+    ctx.font='11px "JetBrains Mono", monospace'; const placed=[];
+    for(const [ea,lbl,wt] of EVENTS){ if(ea>now-1) continue;
+      const gap=now-ea, bump=(ea>=10&&ea<=30)?1.25:1, fade=Math.max(0.25,1-gap/120);
+      const al=Math.min(0.85,0.55*wt*bump*fade);
+      const src=nowPts.hc, J=body(ea).J, dst=P(J.hc,wOf(ea));
+      const mx=(src[0]+dst[0])/2, my=Math.min(src[1],dst[1])-40-gap*1.2;
+      ctx.strokeStyle=`rgba(240,236,255,${al})`; ctx.lineWidth=0.6+wt*1.4*bump;
+      ctx.beginPath();ctx.moveTo(src[0],src[1]);ctx.quadraticCurveTo(mx,my,dst[0],dst[1]);ctx.stroke();
+      ctx.fillStyle=col(ea,0.95,72); ctx.beginPath();ctx.arc(dst[0],dst[1],2.6,0,7);ctx.fill();
+      if(S.theta>25) label(lbl,dst[0]+6,dst[1]-6,`rgba(221,227,240,${Math.min(1,al+0.15)})`);
+    }
+  }
+  ctx.globalCompositeOperation='source-over';
+  requestAnimationFrame(frame);
+}
+
+/* Controls */
+const $=id=>document.getElementById(id);
+const rNow=$('rNow'), rTheta=$('rTheta'), playBtn=$('play');
+function fmt(n,d=0){return n.toLocaleString('en-GB',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function syncNow(){
+  const a=S.now; rNow.value=a; $('vNow').textContent=fmt(a,a%1?1:0)+' years'; $('badge').textContent='Slice at t = '+fmt(a,a%1?1:0)+' years';
+  const b=body(a); $('oH').textContent=fmt(b.H*100)+' cm'; $('oHead').textContent='1 : '+fmt(b.H/b.hh,1);
+  $('oTau').textContent=fmt(a,1)+' years'; $('oCt').textContent=fmt(a,1)+' light-years';
+  $('oSun').textContent=fmt(a*0.94,1)+' bn km';
+  $('oSub').textContent=fmt(Math.log(1+a)/Math.log(81)*100)+' %';
+  $('oObs').textContent=fmt(S.beta*0.42/2.998e8*1e9,2)+' ns';
+  $('oTwin').textContent=fmt(twinAge(TW1),1)+' y (you '+TW1+')';
+  const fd=futureDecs(); $('oPast').textContent=pastDecs().length; $('oFut').textContent=combos(fd).length+(DEC.filter(d=>d.a>a).length>4?'+':'');
+  const sig=DEC.map(d=>d.a<=a?1:0).join(''); if(sig!==lastSig){lastSig=sig;renderDecs()}
+}
+let lastSig='';
+const esc=t=>String(t).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+function renderDecs(){
+  DEC.sort((x,y)=>x.a-y.a);
+  $('decList').innerHTML=DEC.map((d,i)=>{const past=d.a<=S.now, p=past?(d.p??0):d.p;
+    return `<li class="dec"><span class="age">age ${d.a}</span><span class="ttl">${esc(d.t)}<span class="state ${past?'done':'open'}">${past?'made':'open'}</span></span><button class="rm" data-rm="${i}" type="button">remove</button>
+    <div class="opts" role="group" aria-label="${esc(d.t)}">${d.o.map((o,j)=>`<button type="button" class="opt" data-d="${i}" data-o="${j}" aria-pressed="${p===j}">${esc(o)}</button>`).join('')}</div></li>`}).join('');
+}
+$('decList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.rm!=null){DEC.splice(+b.dataset.rm,1)}
+  else{const d=DEC[+b.dataset.d], j=+b.dataset.o, past=d.a<=S.now; d.p=(!past&&d.p===j)?null:j}
+  saveDec(); lastSig=''; syncNow()});
+$('decForm').addEventListener('submit',e=>{e.preventDefault();const msg=$('fMsg');
+  const a=Math.round(+$('fAge').value), t=$('fTitle').value.trim(), o=$('fOpts').value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,3);
+  let err=''; if(!(a>=1&&a<=78)) err='Enter an age between 1 and 78.'; else if(!t) err='Give the decision a name.'; else if(o.length<2) err='At least two options, separated by commas.'; else if(DEC.some(d=>d.a===a)) err='There is already a fork at this age.';
+  if(err){msg.textContent=err;msg.hidden=false;return} msg.hidden=true;
+  DEC.push({a,t,o,p:null}); saveDec(); $('fTitle').value='';$('fOpts').value=''; lastSig=''; syncNow()});
+function setMode(m){
+  S.sliceOnly=m==='slice'; S.thetaT= m==='worm'?90:0; rTheta.value=S.thetaT; $('vTheta').textContent=S.thetaT+'°';
+  if(reduce) S.theta=S.thetaT;
+  $('mSlice').setAttribute('aria-pressed',m==='slice'); $('mOver').setAttribute('aria-pressed',m==='over'); $('mWorm').setAttribute('aria-pressed',m==='worm');
+}
+$('mSlice').onclick=()=>setMode('slice'); $('mOver').onclick=()=>setMode('over'); $('mWorm').onclick=()=>setMode('worm');
+rNow.oninput=()=>{S.now=+rNow.value;S.playing=false;playBtn.textContent='Play a life';syncNow()};
+rTheta.oninput=()=>{S.thetaT=S.theta=+rTheta.value;S.sliceOnly=false;$('vTheta').textContent=rTheta.value+'°';
+  ['mSlice','mOver','mWorm'].forEach(id=>$(id).setAttribute('aria-pressed',(id==='mWorm'&&S.theta==90)||(id==='mOver'&&S.theta==0)))};
+$('cMem').onchange=e=>S.mem=e.target.checked; $('cFan').onchange=e=>S.fan=e.target.checked;
+$('cSkin').onchange=e=>S.skin=e.target.checked;
+$('cCone').onchange=e=>S.cone=e.target.checked; $('cObs').onchange=e=>S.obs=e.target.checked; $('cTwin').onchange=e=>S.twin=e.target.checked;
+$('rBeta').oninput=e=>{S.beta=+e.target.value;$('vBeta').textContent=fmt(S.beta,2)+' c';syncNow()}; $('cSpin').onchange=e=>S.spin=e.target.checked;
+playBtn.onclick=()=>{ if(S.playing){S.playing=false;playBtn.textContent='Play a life';return}
+  if(S.now>=80) S.now=0; S.playing=true; playBtn.textContent='Pause'};
+let drag=null;
+stage.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];stage.setPointerCapture(e.pointerId)});
+stage.addEventListener('pointermove',e=>{if(!drag)return;S.yaw+=(e.clientX-drag[0])*0.008;S.pitch=Math.max(-0.6,Math.min(1.1,S.pitch+(e.clientY-drag[1])*0.006));drag=[e.clientX,e.clientY]});
+stage.addEventListener('pointerup',()=>drag=null); stage.addEventListener('pointercancel',()=>drag=null);
+syncNow(); requestAnimationFrame(frame);
+</script>
+</body>
+</html>
