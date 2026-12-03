@@ -313,7 +313,7 @@ figure.scale-fig{margin:0;display:grid;gap:10px;padding:18px;background:var(--su
     <h3>Beschluss</h3>
     <ol>
       <li><strong>Der Baum wird pfadabhängig.</strong> Manche Entscheidungen gibt es nur auf bestimmten Ästen, etwa „Haus vermieten oder verkaufen“ nur nach Kauf und Umzug.</li>
-      <li><strong>Neues Szenario „Haus · Beruf · Rente“</strong> mit acht Gabelungen von 36 bis 75 Jahren, darunter Pendeln als eigene Option, Pflege der Eltern und Wohnen im Alter.</li>
+      <li><strong>Neues Szenario „Haus · Beruf · Rente“</strong> mit zwölf Gabelungen von 36 bis 75 Jahren, darunter Pendeln und Zweitwohnung, berufliche Neuaufstellung, Zinsbindung, Sanierung, Pflege der Eltern und Wohnen im Alter.</li>
       <li><strong>Keine Rechnung, sondern Struktur.</strong> Das Modell zeigt, welche Wege sich öffnen und schließen. Zahlen zu Rente, Finanzierung und Steuer gehören zu den Stellen, die dafür zuständig sind.</li>
     </ol>
   </div>
@@ -345,6 +345,8 @@ figure.scale-fig{margin:0;display:grid;gap:10px;padding:18px;background:var(--su
         <input type="range" id="rTheta" min="0" max="90" step="1" value="90"></label>
       <label for="rBeta">Geschwindigkeit Beobachter / Zwilling <b id="vBeta">0,80 c</b>
         <input type="range" id="rBeta" min="0" max="0.95" step="0.01" value="0.8"></label>
+<label for="rDepth">Gabelungen pro Ast <b id="vDepth">4</b>
+        <input type="range" id="rDepth" min="1" max="6" step="1" value="4"></label>
       <div class="checks">
         <label><input type="checkbox" id="cMem" checked> Erinnerungsfäden</label>
         <label><input type="checkbox" id="cFan" checked> Wissenshorizont (Entscheidungsbaum)</label>
@@ -391,7 +393,7 @@ figure.scale-fig{margin:0;display:grid;gap:10px;padding:18px;background:var(--su
     <div><b>Spiegel / Überlagert / Zeitwurm</b><span>Bei 0° fällt die Zeit weg: Du siehst nur die aktuelle Scheibe oder alle Alter übereinander. Bei 90° liegt die Zeit in der Tiefe.</span><span class="src">Feld · Castell</span></div>
     <div><b>Erinnerungsfäden</b><span>Vom Jetzt zurück zu prägenden Ereignissen. Vor 3 Jahren nichts (infantile Amnesie), zwischen 10 und 30 stärker (Reminiszenzhöcker).</span><span class="src">Vogt</span></div>
     <div><b>Entscheidungsbaum</b><span>Nach dem Jetzt teilt sich die Röhre an jeder offenen Entscheidung (Raute). Davor ist jede Gabelung auf einen Strang zusammengefallen, die anderen Äste verblassen nach etwa 14 Jahren. Gemeint sind offene Möglichkeiten, keine Quantenüberlagerung.</span><span class="src">Hasegawa · Vogt · Castell</span></div>
-    <div><b>Bedingte Gabelungen</b><span>Manche Entscheidungen gibt es nur auf bestimmten Ästen. Rauten erscheinen nur dort, wo die Entscheidung auf diesem Weg existiert. Höchstens vier Gabelungen pro Ast werden aufgefächert.</span><span class="src">Feld · Hirsch · Lorenz</span></div>
+    <div><b>Bedingte Gabelungen</b><span>Manche Entscheidungen gibt es nur auf bestimmten Ästen. Rauten erscheinen nur dort, wo die Entscheidung auf diesem Weg existiert. Wie viele Gabelungen pro Ast aufgefächert werden, stellt der Regler ein, von eins bis sechs.</span><span class="src">Feld · Hirsch · Lorenz</span></div>
     <div><b>Gekipptes Jetzt</b><span>Für einen Beobachter, der sich seitlich bewegt, ist anderes gleichzeitig. Sein Schnitt durch die Röhre ist schräg: eine Körperseite jünger als die andere. Im Bild auf Jahre überhöht, in Wirklichkeit Nanosekunden.</span><span class="src">Rível · Feld</span></div>
     <div><b>Reisezwilling</b><span>Fliegt mit 30 los und kommt bei deinem 50. zurück. Seine Uhr lief langsamer, seine Farbe hinkt hinterher, er ist beim Wiedersehen jünger. Der Ausschlag zur Seite ist überhöht.</span><span class="src">Rível · Okafor</span></div>
     <div><b>Lichtkegel</b><span>Vom Jetzt aus nach vorn: was du noch erreichen kannst. Nach hinten: was dich erreicht haben kann. Der Entscheidungsbaum liegt darin. Hier schematisch, echter Maßstab im Nachtrag 2.</span><span class="src">Feld · Hasegawa</span></div>
@@ -438,10 +440,24 @@ const NACHTRAG3={title:"Haus, Beruf, Rente", tag:"Nachtrag 3", turns:[
   ["TB","Kann ich damit ausrechnen, was für mich richtig ist?"],
   ["IB","Nein, und das gehört dazugeschrieben. Das Modell zeigt, welche Entscheidungen einander bedingen und welche Wege sich schließen. Rechnen muss man woanders: mit der Renteninformation der Deutschen Rentenversicherung, einer Finanzierungsberatung und für die Steuerfragen mit einem Steuerberater."]
 ]};
+const NACHTRAG3B={title:"Weitere Gabelungen", tag:"Nachtrag 3 · Teil 2", turns:[
+  ["HS","Füge die weiteren Entscheidungen hinzu."],
+  ["PH","Die größte fehlt noch. Wer mit Kredit kauft, steht nach Ablauf der Zinsbindung wieder an einer Gabelung, bei zehn Jahren Bindung also mit Mitte vierzig: Anschlussfinanzierung, mit Sondertilgung schneller fertig werden oder den Rest auf einmal ablösen. Welche Zinsen dann gelten, weiß heute niemand. Das ist ein echter Wissenshorizont."],
+  ["SL","Wer pendelt, entscheidet bald, ob täglich oder mit einer Zweitwohnung unter der Woche. Das verändert den Alltag und die Familie mehr als die Strecke selbst."],
+  ["LV","Mitte vierzig kommt bei vielen die Frage, ob es beruflich so weitergehen soll: weiter wie bisher, Weiterbildung oder Selbstständigkeit. Die Gabelung ist unabhängig vom Haus, sie existiert auf jedem Ast."],
+  ["MR","Und das Haus altert mit. Irgendwann steht die Heizung zur Entscheidung: Wärmepumpe, Photovoltaik mit Speicher oder so lassen. Das ist die eine Gabelung, bei der die Physik tatsächlich mitrechnet."],
+  ["JF","Mit zwölf Gabelungen explodiert der Baum. Deshalb gibt es jetzt einen Regler, der festlegt, wie viele Gabelungen pro Ast aufgefächert werden, von eins bis sechs. Alles dahinter bleibt in der Liste sichtbar."],
+  ["TB","Dann stelle ich ihn auf sechs und sehe alles?"],
+  ["RC","Du siehst sehr viel. Ab einer gewissen Zahl wird der Baum zu Nebel. Das ist auch eine Aussage: So viel Zukunft kann niemand gleichzeitig im Blick behalten."]
+]};
 const SCEN_HAUS=[
  {id:"haus",a:36,t:"Haus kaufen",o:["kaufen","weiter mieten"],p:null},
  {id:"job",a:38,t:"Neue Stelle in einer anderen Stadt",o:["ablehnen","annehmen und pendeln","annehmen und umziehen"],p:null},
  {id:"hv",a:39,t:"Das Haus nach dem Umzug",o:["vermieten","verkaufen"],p:null,n:"nur wenn gekauft und umgezogen",if:[[{id:"haus",in:[0]},{id:"job",in:[2]}]]},
+ {id:"zweit",a:39,t:"Unter der Woche am Arbeitsort",o:["täglich pendeln","Zweitwohnung nehmen"],p:null,n:"nur wenn gependelt wird",if:[[{id:"job",in:[1]}]]},
+ {id:"weiter",a:44,t:"Beruflich neu aufstellen",o:["weiter wie bisher","Weiterbildung","selbstständig machen"],p:null},
+ {id:"zins",a:46,t:"Zinsbindung läuft aus",o:["Anschlussfinanzierung","mit Sondertilgung verkürzen","Rest auf einmal tilgen"],p:null,n:"nur mit eigenem Haus",if:[[{id:"haus",in:[0]},{id:"hv",in:[0],na:true}]]},
+ {id:"sanier",a:48,t:"Haus energetisch sanieren",o:["Wärmepumpe","PV mit Speicher","so lassen"],p:null,n:"nur mit eigenem Haus",if:[[{id:"haus",in:[0]},{id:"hv",in:[0],na:true}]]},
  {id:"eltern",a:52,t:"Eltern pflegen",o:["selbst, mit Pflegezeit","Pflegedienst oder Heim"],p:null},
  {id:"rente",a:62,t:"Renteneintritt",o:["mit 63, mit Abschlag","Altersteilzeit, Rente mit 65","regulär mit 67","länger arbeiten (Aktivrente)"],p:null},
  {id:"wohnE",a:66,t:"Wohnen im Alter",o:["im eigenen Haus bleiben","barrierefrei umbauen","verkaufen, kleiner ziehen"],p:null,n:"nur mit eigenem Haus",if:[[{id:"haus",in:[0]},{id:"hv",in:[0],na:true}]]},
@@ -528,11 +544,11 @@ const renderBlock=(b,i,N)=>`<div class="block"><h3>${b.title}<span>${b.tag||`Fra
 document.getElementById('talk').innerHTML=TALK.map((b,i)=>renderBlock(b,i,TALK.length)).join('');
 document.getElementById('nachtragTalk').innerHTML=renderBlock(NACHTRAG,0,1);
 document.getElementById('einsteinTalk').innerHTML=EINSTEIN.map((b,i)=>renderBlock(b,i,4)).join('');
-document.getElementById('lebenTalk').innerHTML=renderBlock(NACHTRAG3,0,1);
+document.getElementById('lebenTalk').innerHTML=renderBlock(NACHTRAG3,0,1)+renderBlock(NACHTRAG3B,0,1);
 
 /* ---------- 4D-Modell ---------- */
 const cv=document.getElementById('cv'), ctx=cv.getContext('2d'), stage=document.getElementById('stage');
-const S={now:35,theta:90,thetaT:90,yaw:1.0,pitch:0.55,mem:true,fan:true,skin:true,spin:false,sliceOnly:false,playing:false,beta:0.8,obs:false,twin:false,cone:true};
+const S={now:35,theta:90,thetaT:90,yaw:1.0,pitch:0.55,mem:true,fan:true,skin:true,spin:false,sliceOnly:false,playing:false,beta:0.8,obs:false,twin:false,cone:true,depth:4};
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sm=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
 function body(a){
@@ -568,7 +584,7 @@ const DEF_DEC=[
  {a:63,t:"Ruhestand",o:["früh","regulär"],p:null}];
 const LSUF='';
 const SCENS={haus:SCEN_HAUS,beispiel:DEF_DEC};
-const LSKEY={haus:'m4d-haus'+LSUF,beispiel:'m4d-dec'+LSUF};
+const LSKEY={haus:'m4d-haus2'+LSUF,beispiel:'m4d-dec'+LSUF};
 const clone=x=>JSON.parse(JSON.stringify(x));
 let SCEN='haus'; try{const v=localStorage.getItem('m4d-scen'+LSUF); if(v&&SCENS[v]) SCEN=v}catch(e){}
 let DEC;
@@ -577,7 +593,7 @@ function loadScen(k){SCEN=k;let d=null;try{d=JSON.parse(localStorage.getItem(LSK
   try{localStorage.setItem('m4d-scen'+LSUF,k)}catch(e){}}
 loadScen(SCEN);
 const saveDec=()=>{try{localStorage.setItem(LSKEY[SCEN],JSON.stringify(DEC))}catch(e){}};
-const K0=0.85, GHOST=14, MAXLVL=4, MAXPATHS=64;
+const K0=0.85, GHOST=14, MAXPATHS=160;
 const ramp=x=>sm(x/7);
 const sortedDEC=()=>DEC.slice().sort((x,y)=>x.a-y.a);
 function applies(d,m){ if(!d.if||!d.if.length) return true;
@@ -590,7 +606,7 @@ function futurePaths(){ const {m}=resolvePast(); const fd=sortedDEC().filter(d=>
     if(i===fd.length){paths.push(c);return}
     const d=fd[i];
     if(!applies(d,map)){rec(i+1,map,[...c,-1],lvl);return}
-    if(lvl>=MAXLVL){cut=true;rec(i+1,map,[...c,-1],lvl);return}
+    if(lvl>=S.depth){cut=true;rec(i+1,map,[...c,-1],lvl);return}
     if(!S.fan){const j=d.p??0;rec(i+1,{...map,[d.id]:j},[...c,j],lvl+1);return}
     for(let j=0;j<d.o.length;j++) rec(i+1,{...map,[d.id]:j},[...c,j],lvl+1);
   })(0,m,[],0);
@@ -698,12 +714,12 @@ function frame(){
     }
     const FP=futurePaths(), fd=FP.fd, cs=FP.paths;
     const anyPlan=fd.some(d=>d.p!=null);
-    const baseA=S.fan?Math.max(0.06,0.34/Math.sqrt(cs.length)):0.22, step=cs.length>12?8:4;
+    const baseA=S.fan?Math.max(0.06,0.34/Math.sqrt(cs.length)):0.22, step=cs.length>40?0:cs.length>12?8:4;
     for(const c of cs){
       const planned=anyPlan&&fd.every((d,i)=>c[i]<0||d.p==null||d.p===c[i]);
       const al=Math.min(0.6,baseA*(planned?2.6:1)), ox=a=>offF(a,fd,c,sF);
       line("hc",now,80,ox,()=>al,false); line("pel",now,80,ox,()=>al*0.6,false);
-      for(let a=Math.ceil((now+1.5)/step)*step;a<=80;a+=step) drawFig(a,al,1,ox(a),true);
+      if(step) for(let a=Math.ceil((now+1.5)/step)*step;a<=80;a+=step) drawFig(a,al,1,ox(a),true);
     }
     const seen=new Set(), titled=new Set();
     for(const c of cs){ let lvl=0;
@@ -783,6 +799,7 @@ $('decForm').addEventListener('submit',e=>{e.preventDefault();const msg=$('fMsg'
   DEC.push({id:'u'+Date.now(),a,t,o,p:null}); saveDec(); $('fTitle').value='';$('fOpts').value=''; lastSig=''; syncNow()});
 document.querySelectorAll('.scen [data-scen]').forEach(b=>b.addEventListener('click',()=>{loadScen(b.dataset.scen);lastSig='';syncNow()}));
 $('scReset').addEventListener('click',()=>{try{localStorage.removeItem(LSKEY[SCEN])}catch(e){}loadScen(SCEN);lastSig='';syncNow()});
+$('rDepth').oninput=e=>{S.depth=+e.target.value;$('vDepth').textContent=S.depth;syncNow()};
 function setMode(m){
   S.sliceOnly=m==='slice'; S.thetaT= m==='worm'?90:0; rTheta.value=S.thetaT; $('vTheta').textContent=S.thetaT+'°';
   if(reduce) S.theta=S.thetaT;

@@ -12,7 +12,7 @@ Die Seite ist eine einzige `index.html` ohne Build-Schritt und ohne Abhängigkei
 - **Runde 2 · Lösungen:** Hypermensch, Zeitwurm, Erlebnisraum, Möglichkeitsfächer, dazu der Beschluss.
 - **Nachtrag 1:** Aus dem Möglichkeitsfächer wird ein Entscheidungsbaum.
 - **Nachtrag 2:** Fragen in Einsteins Geist und die neue Fragestellung: *Was an einem Menschen bleibt gleich, egal wer ihn betrachtet, und was ist nur Perspektive?*
-- **Nachtrag 3:** Haus, Beruf, Rente. Ein Ökonom und eine Wohnsoziologin kommen dazu, der Entscheidungsbaum wird pfadabhängig (Gabelungen existieren nur auf bestimmten Ästen), neues Szenario mit Hauskauf, Jobwechsel mit Pendeln oder Umzug, Pflege der Eltern, Renteneintritt (63, Altersteilzeit, 67, Aktivrente), Wohnen im Alter und Weitergabe des Hauses.
+- **Nachtrag 3:** Haus, Beruf, Rente. Ein Ökonom und eine Wohnsoziologin kommen dazu, der Entscheidungsbaum wird pfadabhängig (Gabelungen existieren nur auf bestimmten Ästen), neues Szenario mit zwölf Gabelungen: Hauskauf, Jobwechsel mit Pendeln oder Umzug, Zweitwohnung, berufliche Neuaufstellung, Zinsbindung, energetische Sanierung, Pflege der Eltern, Renteneintritt (63, Altersteilzeit, 67, Aktivrente), Wohnen im Alter und Weitergabe des Hauses. Ein Regler legt fest, wie viele Gabelungen pro Ast aufgefächert werden (1 bis 6).
 - **Runde 3 · Darstellung:** Ein Leben von 0 bis 80 Jahren als Röhre in der Raumzeit (Canvas 2D), drehbar und mit Schnittebene, Erinnerungsfäden, Entscheidungsbaum, Lichtkegel, gekipptem Jetzt eines Beobachters und Reisezwilling.
 
 ## Lokal ansehen

@@ -313,7 +313,7 @@ figure.scale-fig{margin:0;display:grid;gap:10px;padding:18px;background:var(--su
     <h3>Resolution</h3>
     <ol>
       <li><strong>The tree becomes path-dependent.</strong> Some decisions exist only on certain branches, for example "rent out or sell the house" only after buying and moving.</li>
-      <li><strong>New scenario "House · Career · Retirement"</strong> with eight forks from age 36 to 75, including commuting as an option of its own, caring for parents and living in old age.</li>
+      <li><strong>New scenario "House · Career · Retirement"</strong> with twelve forks from age 36 to 75, including commuting and a second flat, a career rethink, the end of the fixed-rate period, an energy retrofit, caring for parents and living in old age.</li>
       <li><strong>Structure, not calculation.</strong> The model shows which paths open and close. Figures on pensions, financing and tax belong with the people responsible for them.</li>
     </ol>
   </div>
@@ -345,6 +345,8 @@ figure.scale-fig{margin:0;display:grid;gap:10px;padding:18px;background:var(--su
         <input type="range" id="rTheta" min="0" max="90" step="1" value="90"></label>
       <label for="rBeta">Speed of observer / twin <b id="vBeta">0.80 c</b>
         <input type="range" id="rBeta" min="0" max="0.95" step="0.01" value="0.8"></label>
+<label for="rDepth">Forks per branch <b id="vDepth">4</b>
+        <input type="range" id="rDepth" min="1" max="6" step="1" value="4"></label>
       <div class="checks">
         <label><input type="checkbox" id="cMem" checked> Memory threads</label>
         <label><input type="checkbox" id="cFan" checked> Knowledge horizon (decision tree)</label>
@@ -391,7 +393,7 @@ figure.scale-fig{margin:0;display:grid;gap:10px;padding:18px;background:var(--su
     <div><b>Mirror / Overlay / Time worm</b><span>At 0° time disappears: you see only the current slice, or all ages on top of each other. At 90° time lies in the depth axis.</span><span class="src">Feld · Castell</span></div>
     <div><b>Memory threads</b><span>From the present back to formative events. Nothing before age 3 (infantile amnesia), stronger between 10 and 30 (reminiscence bump).</span><span class="src">Vogt</span></div>
     <div><b>Decision tree</b><span>After the present the tube splits at every open decision (diamond). Before it, each fork has collapsed into one strand, and the other branches fade after about 14 years. These are open possibilities, not quantum superposition.</span><span class="src">Hasegawa · Vogt · Castell</span></div>
-    <div><b>Conditional forks</b><span>Some decisions exist only on certain branches. Diamonds appear only where the decision exists on that path. At most four forks per branch are fanned out.</span><span class="src">Feld · Hirsch · Lorenz</span></div>
+    <div><b>Conditional forks</b><span>Some decisions exist only on certain branches. Diamonds appear only where the decision exists on that path. The slider sets how many forks per branch are fanned out, from one to six.</span><span class="src">Feld · Hirsch · Lorenz</span></div>
     <div><b>Tilted present</b><span>For an observer moving sideways, different events are simultaneous. Their slice through the tube is oblique: one side of the body younger than the other. Exaggerated to years in the image, nanoseconds in reality.</span><span class="src">Rível · Feld</span></div>
     <div><b>Travelling twin</b><span>Leaves at 30 and returns on your 50th birthday. Their clock ran slower, their colour lags behind, and they are younger when you meet again. The sideways swing is exaggerated.</span><span class="src">Rível · Okafor</span></div>
     <div><b>Light cone</b><span>Forward from the present: what you can still reach. Backward: what could have reached you. The decision tree lies inside it. Schematic here, true scale in follow-up 2.</span><span class="src">Feld · Hasegawa</span></div>
@@ -439,10 +441,24 @@ const NACHTRAG3={title:"House, career, retirement", tag:"Follow-up 3", turns:[
   ["TB","Can I use it to work out what's right for me?"],
   ["IB","No, and that has to be written down. The model shows which decisions depend on each other and which paths close. The calculating has to happen elsewhere: with your pension statement, a mortgage adviser, and a tax adviser for the tax questions."]
 ]};
+const NACHTRAG3B={title:"More forks", tag:"Follow-up 3 · part 2", turns:[
+  ["HS","Add the further decisions."],
+  ["PH","The biggest one is still missing. If you buy with a loan, you hit another fork when the fixed-rate period ends, so with a ten-year fixation in your mid-forties: refinance, finish faster with extra repayments, or pay off the rest at once. Nobody knows today what interest rates will apply then. That's a real knowledge horizon."],
+  ["SL","If you commute, you'll soon decide whether to do it daily or with a second flat during the week. That changes everyday life and family more than the distance itself."],
+  ["LV","In their mid-forties many people ask whether their career should carry on like this: as before, further training, or self-employment. That fork doesn't depend on the house; it exists on every branch."],
+  ["MR","And the house ages too. At some point the heating is up for decision: heat pump, solar with a battery, or leave it. That's the one fork where physics actually does the maths."],
+  ["JF","With twelve forks the tree explodes. So there's now a slider that sets how many forks per branch are fanned out, from one to six. Everything beyond that stays visible in the list."],
+  ["TB","So I set it to six and see everything?"],
+  ["RC","You see a lot. Past a certain number the tree turns into fog. That's a statement too: nobody can keep that much future in view at once."]
+]};
 const SCEN_HAUS=[
  {id:"haus",a:36,t:"Buy a house",o:["buy","keep renting"],p:null},
  {id:"job",a:38,t:"New job in another city",o:["decline","accept and commute","accept and move"],p:null},
  {id:"hv",a:39,t:"The house after moving",o:["rent it out","sell"],p:null,n:"only if bought and moved",if:[[{id:"haus",in:[0]},{id:"job",in:[2]}]]},
+ {id:"zweit",a:39,t:"Weekdays at the job location",o:["commute daily","take a second flat"],p:null,n:"only when commuting",if:[[{id:"job",in:[1]}]]},
+ {id:"weiter",a:44,t:"Career rethink",o:["carry on as before","further training","go self-employed"],p:null},
+ {id:"zins",a:46,t:"Fixed-rate period ends",o:["refinance","shorten with extra repayments","pay off the rest at once"],p:null,n:"only with own house",if:[[{id:"haus",in:[0]},{id:"hv",in:[0],na:true}]]},
+ {id:"sanier",a:48,t:"Energy retrofit of the house",o:["heat pump","solar with battery","leave as is"],p:null,n:"only with own house",if:[[{id:"haus",in:[0]},{id:"hv",in:[0],na:true}]]},
  {id:"eltern",a:52,t:"Care for parents",o:["yourself, with care leave","care service or home"],p:null},
  {id:"rente",a:62,t:"Retirement",o:["at 63, with reduction","partial retirement, then 65","regular at 67","keep working (Aktivrente)"],p:null},
  {id:"wohnE",a:66,t:"Living in old age",o:["stay in own house","make it barrier-free","sell, move smaller"],p:null,n:"only with own house",if:[[{id:"haus",in:[0]},{id:"hv",in:[0],na:true}]]},
@@ -529,11 +545,11 @@ const renderBlock=(b,i,N)=>`<div class="block"><h3>${b.title}<span>${b.tag||`Fra
 document.getElementById('talk').innerHTML=TALK.map((b,i)=>renderBlock(b,i,TALK.length)).join('');
 document.getElementById('nachtragTalk').innerHTML=renderBlock(NACHTRAG,0,1);
 document.getElementById('einsteinTalk').innerHTML=EINSTEIN.map((b,i)=>renderBlock(b,i,4)).join('');
-document.getElementById('lebenTalk').innerHTML=renderBlock(NACHTRAG3,0,1);
+document.getElementById('lebenTalk').innerHTML=renderBlock(NACHTRAG3,0,1)+renderBlock(NACHTRAG3B,0,1);
 
 /* ---------- 4D model ---------- */
 const cv=document.getElementById('cv'), ctx=cv.getContext('2d'), stage=document.getElementById('stage');
-const S={now:35,theta:90,thetaT:90,yaw:1.0,pitch:0.55,mem:true,fan:true,skin:true,spin:false,sliceOnly:false,playing:false,beta:0.8,obs:false,twin:false,cone:true};
+const S={now:35,theta:90,thetaT:90,yaw:1.0,pitch:0.55,mem:true,fan:true,skin:true,spin:false,sliceOnly:false,playing:false,beta:0.8,obs:false,twin:false,cone:true,depth:4};
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sm=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
 function body(a){
@@ -569,7 +585,7 @@ const DEF_DEC=[
  {a:63,t:"Retirement",o:["early","regular"],p:null}];
 const LSUF='-en';
 const SCENS={haus:SCEN_HAUS,beispiel:DEF_DEC};
-const LSKEY={haus:'m4d-haus'+LSUF,beispiel:'m4d-dec'+LSUF};
+const LSKEY={haus:'m4d-haus2'+LSUF,beispiel:'m4d-dec'+LSUF};
 const clone=x=>JSON.parse(JSON.stringify(x));
 let SCEN='haus'; try{const v=localStorage.getItem('m4d-scen'+LSUF); if(v&&SCENS[v]) SCEN=v}catch(e){}
 let DEC;
@@ -578,7 +594,7 @@ function loadScen(k){SCEN=k;let d=null;try{d=JSON.parse(localStorage.getItem(LSK
   try{localStorage.setItem('m4d-scen'+LSUF,k)}catch(e){}}
 loadScen(SCEN);
 const saveDec=()=>{try{localStorage.setItem(LSKEY[SCEN],JSON.stringify(DEC))}catch(e){}};
-const K0=0.85, GHOST=14, MAXLVL=4, MAXPATHS=64;
+const K0=0.85, GHOST=14, MAXPATHS=160;
 const ramp=x=>sm(x/7);
 const sortedDEC=()=>DEC.slice().sort((x,y)=>x.a-y.a);
 function applies(d,m){ if(!d.if||!d.if.length) return true;
@@ -591,7 +607,7 @@ function futurePaths(){ const {m}=resolvePast(); const fd=sortedDEC().filter(d=>
     if(i===fd.length){paths.push(c);return}
     const d=fd[i];
     if(!applies(d,map)){rec(i+1,map,[...c,-1],lvl);return}
-    if(lvl>=MAXLVL){cut=true;rec(i+1,map,[...c,-1],lvl);return}
+    if(lvl>=S.depth){cut=true;rec(i+1,map,[...c,-1],lvl);return}
     if(!S.fan){const j=d.p??0;rec(i+1,{...map,[d.id]:j},[...c,j],lvl+1);return}
     for(let j=0;j<d.o.length;j++) rec(i+1,{...map,[d.id]:j},[...c,j],lvl+1);
   })(0,m,[],0);
@@ -699,12 +715,12 @@ function frame(){
     }
     const FP=futurePaths(), fd=FP.fd, cs=FP.paths;
     const anyPlan=fd.some(d=>d.p!=null);
-    const baseA=S.fan?Math.max(0.06,0.34/Math.sqrt(cs.length)):0.22, step=cs.length>12?8:4;
+    const baseA=S.fan?Math.max(0.06,0.34/Math.sqrt(cs.length)):0.22, step=cs.length>40?0:cs.length>12?8:4;
     for(const c of cs){
       const planned=anyPlan&&fd.every((d,i)=>c[i]<0||d.p==null||d.p===c[i]);
       const al=Math.min(0.6,baseA*(planned?2.6:1)), ox=a=>offF(a,fd,c,sF);
       line("hc",now,80,ox,()=>al,false); line("pel",now,80,ox,()=>al*0.6,false);
-      for(let a=Math.ceil((now+1.5)/step)*step;a<=80;a+=step) drawFig(a,al,1,ox(a),true);
+      if(step) for(let a=Math.ceil((now+1.5)/step)*step;a<=80;a+=step) drawFig(a,al,1,ox(a),true);
     }
     const seen=new Set(), titled=new Set();
     for(const c of cs){ let lvl=0;
@@ -784,6 +800,7 @@ $('decForm').addEventListener('submit',e=>{e.preventDefault();const msg=$('fMsg'
   DEC.push({id:'u'+Date.now(),a,t,o,p:null}); saveDec(); $('fTitle').value='';$('fOpts').value=''; lastSig=''; syncNow()});
 document.querySelectorAll('.scen [data-scen]').forEach(b=>b.addEventListener('click',()=>{loadScen(b.dataset.scen);lastSig='';syncNow()}));
 $('scReset').addEventListener('click',()=>{try{localStorage.removeItem(LSKEY[SCEN])}catch(e){}loadScen(SCEN);lastSig='';syncNow()});
+$('rDepth').oninput=e=>{S.depth=+e.target.value;$('vDepth').textContent=S.depth;syncNow()};
 function setMode(m){
   S.sliceOnly=m==='slice'; S.thetaT= m==='worm'?90:0; rTheta.value=S.thetaT; $('vTheta').textContent=S.thetaT+'°';
   if(reduce) S.theta=S.thetaT;
