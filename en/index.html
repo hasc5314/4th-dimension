@@ -313,7 +313,7 @@ figure.scale-fig{margin:0;display:grid;gap:10px;padding:18px;background:var(--su
     <h3>Resolution</h3>
     <ol>
       <li><strong>The tree becomes path-dependent.</strong> Some decisions exist only on certain branches, for example "rent out or sell the house" only after buying and moving.</li>
-      <li><strong>New scenario "House · Career · Retirement"</strong> with twelve forks from age 36 to 75, including commuting and a second flat, a career rethink, the end of the fixed-rate period, an energy retrofit, caring for parents and living in old age.</li>
+      <li><strong>New scenario "House · Career · Retirement"</strong> with fifteen forks from age 30 to 75, including family and parental leave, commuting and a second flat, a career rethink, the end of the fixed-rate period, an energy retrofit, caring for parents and living in old age.</li>
       <li><strong>Structure, not calculation.</strong> The model shows which paths open and close. Figures on pensions, financing and tax belong with the people responsible for them.</li>
     </ol>
   </div>
@@ -451,7 +451,19 @@ const NACHTRAG3B={title:"More forks", tag:"Follow-up 3 · part 2", turns:[
   ["TB","So I set it to six and see everything?"],
   ["RC","You see a lot. Past a certain number the tree turns into fog. That's a statement too: nobody can keep that much future in view at once."]
 ]};
+const NACHTRAG3C={title:"And the children?", tag:"Follow-up 3 · part 3", turns:[
+  ["HS","What about children, didn't that come up as an option?"],
+  ["IB","No, and that was an oversight. We had built in a child as a memory at 33, but never as a decision. Yet more hangs on this fork than on any other."],
+  ["SL","With children, relocating for work gets harder, because school and friends have to move along, or don't. And the house that's too big in old age, the remanence, arises exactly when the children move out."],
+  ["PH","Two figures for Germany. Parental allowance is paid for up to 14 months if both parents take months; one parent alone gets at most 12. And for every child born from 1992 on, one parent is credited with three years of child-rearing time in their pension. So how you split parental leave reaches all the way into retirement."],
+  ["LV","Whether children make people happier is surprisingly contested in research; the findings point both ways. So the model rates neither option, it only shows which paths open up afterwards."],
+  ["MR","And an observation from spacetime: your fork \"care for parents\" in your early fifties appears again on your children's world lines, about thirty years later. The same decision, just on another tube."],
+  ["TB","And without children, handing over to the children at 75 drops out?"],
+  ["JF","Exactly. That branch gets its own fork: leave it to relatives, leave it to charity, or sell for an annuity. Also new are \"Start a family\" at 30 and \"Splitting parental leave\" at 33. And the memory \"child\" now only appears on branches that have children."]
+]};
 const SCEN_HAUS=[
+ {id:"kinder",a:30,t:"Start a family",o:["have children","no children"],p:0},
+ {id:"eltz",a:33,t:"Splitting parental leave",o:["both share it","one stays home longer","both back soon, daycare"],p:0,n:"only with children",if:[[{id:"kinder",in:[0]}]]},
  {id:"haus",a:36,t:"Buy a house",o:["buy","keep renting"],p:null},
  {id:"job",a:38,t:"New job in another city",o:["decline","accept and commute","accept and move"],p:null},
  {id:"hv",a:39,t:"The house after moving",o:["rent it out","sell"],p:null,n:"only if bought and moved",if:[[{id:"haus",in:[0]},{id:"job",in:[2]}]]},
@@ -463,7 +475,8 @@ const SCEN_HAUS=[
  {id:"rente",a:62,t:"Retirement",o:["at 63, with reduction","partial retirement, then 65","regular at 67","keep working (Aktivrente)"],p:null},
  {id:"wohnE",a:66,t:"Living in old age",o:["stay in own house","make it barrier-free","sell, move smaller"],p:null,n:"only with own house",if:[[{id:"haus",in:[0]},{id:"hv",in:[0],na:true}]]},
  {id:"wohnM",a:66,t:"Living in old age",o:["keep the flat","move smaller","assisted living"],p:null,n:"only without own house",if:[[{id:"haus",in:[1]}],[{id:"hv",in:[1]}]]},
- {id:"erbe",a:75,t:"Passing on the house",o:["hand over in lifetime","leave in will","sell for an annuity"],p:null,n:"only if the house is still yours",if:[[{id:"haus",in:[0]},{id:"hv",in:[0],na:true},{id:"wohnE",in:[0,1]}]]}
+ {id:"erbe",a:75,t:"Passing on the house",o:["hand over to the children","leave to the children","sell for an annuity"],p:null,n:"only with house and children",if:[[{id:"haus",in:[0]},{id:"hv",in:[0],na:true},{id:"wohnE",in:[0,1]},{id:"kinder",in:[0],na:true}]]},
+ {id:"erbeO",a:75,t:"Passing on the house",o:["leave to relatives","leave to charity","sell for an annuity"],p:null,n:"only with house, no children",if:[[{id:"haus",in:[0]},{id:"hv",in:[0],na:true},{id:"wohnE",in:[0,1]},{id:"kinder",in:[1]}]]}
 ];
 const LBL={done:"made",na:"drops out",open:"open",rm:"remove",age:a=>"age "+a};
 
@@ -545,7 +558,7 @@ const renderBlock=(b,i,N)=>`<div class="block"><h3>${b.title}<span>${b.tag||`Fra
 document.getElementById('talk').innerHTML=TALK.map((b,i)=>renderBlock(b,i,TALK.length)).join('');
 document.getElementById('nachtragTalk').innerHTML=renderBlock(NACHTRAG,0,1);
 document.getElementById('einsteinTalk').innerHTML=EINSTEIN.map((b,i)=>renderBlock(b,i,4)).join('');
-document.getElementById('lebenTalk').innerHTML=renderBlock(NACHTRAG3,0,1)+renderBlock(NACHTRAG3B,0,1);
+document.getElementById('lebenTalk').innerHTML=renderBlock(NACHTRAG3,0,1)+renderBlock(NACHTRAG3B,0,1)+renderBlock(NACHTRAG3C,0,1);
 
 /* ---------- 4D model ---------- */
 const cv=document.getElementById('cv'), ctx=cv.getContext('2d'), stage=document.getElementById('stage');
@@ -576,7 +589,7 @@ const SEG=[["fL","kL"],["kL","hL"],["fR","kR"],["kR","hR"],["hL","hR"],["pel","c
 const wOf=a=>(a-40)/40*2.6;
 const hue=a=>(35-165*(a/80)+360)%360;
 const col=(a,al,l=64)=>`hsla(${hue(a)},${a<20?82:65}%,${l}%,${al})`;
-const EVENTS=[[3,"first memory",0.5],[6,"first day of school",0.6],[13,"puberty",0.7],[17,"first love",1],[21,"moving out",0.9],[26,"first job",0.8],[33,"child",1],[47,"loss",0.85],[61,"retirement",0.6]];
+const EVENTS=[[3,"first memory",0.5],[6,"first day of school",0.6],[13,"puberty",0.7],[17,"first love",1],[21,"moving out",0.9],[26,"first job",0.8],[33,"child",1,"kinder"],[47,"loss",0.85],[61,"retirement",0.6]];
 const DEF_DEC=[
  {a:19,t:"University or apprenticeship",o:["university","apprenticeship"],p:1},
  {a:28,t:"Stay or move away",o:["stay","to the city","abroad"],p:0},
@@ -585,7 +598,7 @@ const DEF_DEC=[
  {a:63,t:"Retirement",o:["early","regular"],p:null}];
 const LSUF='-en';
 const SCENS={haus:SCEN_HAUS,beispiel:DEF_DEC};
-const LSKEY={haus:'m4d-haus2'+LSUF,beispiel:'m4d-dec'+LSUF};
+const LSKEY={haus:'m4d-haus3'+LSUF,beispiel:'m4d-dec'+LSUF};
 const clone=x=>JSON.parse(JSON.stringify(x));
 let SCEN='haus'; try{const v=localStorage.getItem('m4d-scen'+LSUF); if(v&&SCENS[v]) SCEN=v}catch(e){}
 let DEC;
@@ -745,7 +758,8 @@ function frame(){
   // memory threads
   if(S.mem&&!S.sliceOnly){
     ctx.font='11px "JetBrains Mono", monospace'; const placed=[];
-    for(const [ea,lbl,wt] of EVENTS){ if(ea>now-1) continue;
+    const RM=resolvePast().m;
+    for(const [ea,lbl,wt,kc] of EVENTS){ if(ea>now-1) continue; if(kc&&(RM[kc]??0)!==0) continue;
       const gap=now-ea, bump=(ea>=10&&ea<=30)?1.25:1, fade=Math.max(0.25,1-gap/120);
       const al=Math.min(0.85,0.55*wt*bump*fade);
       const src=nowPts.hc, J=body(ea).J, dst=P(J.hc,wOf(ea));

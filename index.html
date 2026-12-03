@@ -313,7 +313,7 @@ figure.scale-fig{margin:0;display:grid;gap:10px;padding:18px;background:var(--su
     <h3>Beschluss</h3>
     <ol>
       <li><strong>Der Baum wird pfadabhängig.</strong> Manche Entscheidungen gibt es nur auf bestimmten Ästen, etwa „Haus vermieten oder verkaufen“ nur nach Kauf und Umzug.</li>
-      <li><strong>Neues Szenario „Haus · Beruf · Rente“</strong> mit zwölf Gabelungen von 36 bis 75 Jahren, darunter Pendeln und Zweitwohnung, berufliche Neuaufstellung, Zinsbindung, Sanierung, Pflege der Eltern und Wohnen im Alter.</li>
+      <li><strong>Neues Szenario „Haus · Beruf · Rente“</strong> mit fünfzehn Gabelungen von 30 bis 75 Jahren, darunter Familie und Elternzeit, Pendeln und Zweitwohnung, berufliche Neuaufstellung, Zinsbindung, Sanierung, Pflege der Eltern und Wohnen im Alter.</li>
       <li><strong>Keine Rechnung, sondern Struktur.</strong> Das Modell zeigt, welche Wege sich öffnen und schließen. Zahlen zu Rente, Finanzierung und Steuer gehören zu den Stellen, die dafür zuständig sind.</li>
     </ol>
   </div>
@@ -450,7 +450,19 @@ const NACHTRAG3B={title:"Weitere Gabelungen", tag:"Nachtrag 3 · Teil 2", turns:
   ["TB","Dann stelle ich ihn auf sechs und sehe alles?"],
   ["RC","Du siehst sehr viel. Ab einer gewissen Zahl wird der Baum zu Nebel. Das ist auch eine Aussage: So viel Zukunft kann niemand gleichzeitig im Blick behalten."]
 ]};
+const NACHTRAG3C={title:"Und die Kinder?", tag:"Nachtrag 3 · Teil 3", turns:[
+  ["HS","Wie sieht es mit Kindern aus, kam das nicht als Option?"],
+  ["IB","Nein, und das war ein Versäumnis. Wir hatten ein Kind als Erinnerung bei 33 eingebaut, aber nie als Entscheidung. Dabei hängt an dieser Gabelung mehr als an jeder anderen."],
+  ["SL","Mit Kindern wird ein beruflicher Umzug schwerer, weil Schule und Freunde mitziehen müssen oder eben nicht. Und das zu große Haus im Alter, die Remanenz, entsteht genau in dem Moment, in dem die Kinder ausziehen."],
+  ["PH","Zwei Zahlen dazu. Elterngeld gibt es für bis zu 14 Monate, wenn beide Eltern Monate nehmen, ein Elternteil allein bekommt höchstens 12. Und für jedes ab 1992 geborene Kind werden einem Elternteil drei Jahre Kindererziehungszeit in der Rente gutgeschrieben. Wie man die Elternzeit aufteilt, wirkt also bis in die Rente."],
+  ["LV","Ob Kinder glücklicher machen, ist in der Forschung erstaunlich umstritten, die Befunde gehen in beide Richtungen. Deshalb bewertet das Modell keine der beiden Optionen, es zeigt nur, welche Wege sich danach öffnen."],
+  ["MR","Und eine Beobachtung aus der Raumzeit: Deine Gabelung „Eltern pflegen“ mit Anfang fünfzig liegt auf der Weltlinie deiner Kinder noch einmal, etwa dreißig Jahre später. Dieselbe Entscheidung, nur auf einer anderen Röhre."],
+  ["TB","Und ohne Kinder fällt dann mit 75 das Übergeben an die Kinder weg?"],
+  ["JF","Genau. Auf diesem Ast gibt es eine eigene Gabelung: an Verwandte vererben, gemeinnützig vermachen oder gegen Leibrente verkaufen. Neu sind außerdem „Familie gründen“ mit 30 und „Elternzeit aufteilen“ mit 33. Und die Erinnerung „Kind“ erscheint nur noch auf Ästen, auf denen es Kinder gibt."]
+]};
 const SCEN_HAUS=[
+ {id:"kinder",a:30,t:"Familie gründen",o:["Kinder bekommen","ohne Kinder"],p:0},
+ {id:"eltz",a:33,t:"Elternzeit aufteilen",o:["beide teilen sie","einer bleibt länger zu Hause","beide bald zurück, Kita"],p:0,n:"nur mit Kindern",if:[[{id:"kinder",in:[0]}]]},
  {id:"haus",a:36,t:"Haus kaufen",o:["kaufen","weiter mieten"],p:null},
  {id:"job",a:38,t:"Neue Stelle in einer anderen Stadt",o:["ablehnen","annehmen und pendeln","annehmen und umziehen"],p:null},
  {id:"hv",a:39,t:"Das Haus nach dem Umzug",o:["vermieten","verkaufen"],p:null,n:"nur wenn gekauft und umgezogen",if:[[{id:"haus",in:[0]},{id:"job",in:[2]}]]},
@@ -462,7 +474,8 @@ const SCEN_HAUS=[
  {id:"rente",a:62,t:"Renteneintritt",o:["mit 63, mit Abschlag","Altersteilzeit, Rente mit 65","regulär mit 67","länger arbeiten (Aktivrente)"],p:null},
  {id:"wohnE",a:66,t:"Wohnen im Alter",o:["im eigenen Haus bleiben","barrierefrei umbauen","verkaufen, kleiner ziehen"],p:null,n:"nur mit eigenem Haus",if:[[{id:"haus",in:[0]},{id:"hv",in:[0],na:true}]]},
  {id:"wohnM",a:66,t:"Wohnen im Alter",o:["Wohnung behalten","kleiner ziehen","betreutes Wohnen"],p:null,n:"nur ohne eigenes Haus",if:[[{id:"haus",in:[1]}],[{id:"hv",in:[1]}]]},
- {id:"erbe",a:75,t:"Das Haus weitergeben",o:["zu Lebzeiten übergeben","vererben","verkaufen gegen Leibrente"],p:null,n:"nur wenn das Haus noch da ist",if:[[{id:"haus",in:[0]},{id:"hv",in:[0],na:true},{id:"wohnE",in:[0,1]}]]}
+ {id:"erbe",a:75,t:"Das Haus weitergeben",o:["den Kindern zu Lebzeiten übergeben","den Kindern vererben","verkaufen gegen Leibrente"],p:null,n:"nur mit Haus und Kindern",if:[[{id:"haus",in:[0]},{id:"hv",in:[0],na:true},{id:"wohnE",in:[0,1]},{id:"kinder",in:[0],na:true}]]},
+ {id:"erbeO",a:75,t:"Das Haus weitergeben",o:["an Verwandte vererben","gemeinnützig vermachen","verkaufen gegen Leibrente"],p:null,n:"nur mit Haus, ohne Kinder",if:[[{id:"haus",in:[0]},{id:"hv",in:[0],na:true},{id:"wohnE",in:[0,1]},{id:"kinder",in:[1]}]]}
 ];
 const LBL={done:"getroffen",na:"entfällt",open:"offen",rm:"entfernen",age:a=>a+" J."};
 
@@ -544,7 +557,7 @@ const renderBlock=(b,i,N)=>`<div class="block"><h3>${b.title}<span>${b.tag||`Fra
 document.getElementById('talk').innerHTML=TALK.map((b,i)=>renderBlock(b,i,TALK.length)).join('');
 document.getElementById('nachtragTalk').innerHTML=renderBlock(NACHTRAG,0,1);
 document.getElementById('einsteinTalk').innerHTML=EINSTEIN.map((b,i)=>renderBlock(b,i,4)).join('');
-document.getElementById('lebenTalk').innerHTML=renderBlock(NACHTRAG3,0,1)+renderBlock(NACHTRAG3B,0,1);
+document.getElementById('lebenTalk').innerHTML=renderBlock(NACHTRAG3,0,1)+renderBlock(NACHTRAG3B,0,1)+renderBlock(NACHTRAG3C,0,1);
 
 /* ---------- 4D-Modell ---------- */
 const cv=document.getElementById('cv'), ctx=cv.getContext('2d'), stage=document.getElementById('stage');
@@ -575,7 +588,7 @@ const SEG=[["fL","kL"],["kL","hL"],["fR","kR"],["kR","hR"],["hL","hR"],["pel","c
 const wOf=a=>(a-40)/40*2.6;
 const hue=a=>(35-165*(a/80)+360)%360;
 const col=(a,al,l=64)=>`hsla(${hue(a)},${a<20?82:65}%,${l}%,${al})`;
-const EVENTS=[[3,"erste Erinnerung",0.5],[6,"Einschulung",0.6],[13,"Pubertät",0.7],[17,"erste Liebe",1],[21,"Auszug",0.9],[26,"Beruf",0.8],[33,"Kind",1],[47,"Verlust",0.85],[61,"Ruhestand",0.6]];
+const EVENTS=[[3,"erste Erinnerung",0.5],[6,"Einschulung",0.6],[13,"Pubertät",0.7],[17,"erste Liebe",1],[21,"Auszug",0.9],[26,"Beruf",0.8],[33,"Kind",1,"kinder"],[47,"Verlust",0.85],[61,"Ruhestand",0.6]];
 const DEF_DEC=[
  {a:19,t:"Studium oder Ausbildung",o:["Studium","Ausbildung"],p:1},
  {a:28,t:"Bleiben oder wegziehen",o:["bleiben","in die Stadt","ins Ausland"],p:0},
@@ -584,7 +597,7 @@ const DEF_DEC=[
  {a:63,t:"Ruhestand",o:["früh","regulär"],p:null}];
 const LSUF='';
 const SCENS={haus:SCEN_HAUS,beispiel:DEF_DEC};
-const LSKEY={haus:'m4d-haus2'+LSUF,beispiel:'m4d-dec'+LSUF};
+const LSKEY={haus:'m4d-haus3'+LSUF,beispiel:'m4d-dec'+LSUF};
 const clone=x=>JSON.parse(JSON.stringify(x));
 let SCEN='haus'; try{const v=localStorage.getItem('m4d-scen'+LSUF); if(v&&SCENS[v]) SCEN=v}catch(e){}
 let DEC;
@@ -744,7 +757,8 @@ function frame(){
   // Erinnerungsfäden
   if(S.mem&&!S.sliceOnly){
     ctx.font='11px "JetBrains Mono", monospace'; const placed=[];
-    for(const [ea,lbl,wt] of EVENTS){ if(ea>now-1) continue;
+    const RM=resolvePast().m;
+    for(const [ea,lbl,wt,kc] of EVENTS){ if(ea>now-1) continue; if(kc&&(RM[kc]??0)!==0) continue;
       const gap=now-ea, bump=(ea>=10&&ea<=30)?1.25:1, fade=Math.max(0.25,1-gap/120);
       const al=Math.min(0.85,0.55*wt*bump*fade);
       const src=nowPts.hc, J=body(ea).J, dst=P(J.hc,wOf(ea));
