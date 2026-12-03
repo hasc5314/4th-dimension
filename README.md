@@ -12,6 +12,7 @@ Die Seite ist eine einzige `index.html` ohne Build-Schritt und ohne Abhängigkei
 - **Runde 2 · Lösungen:** Hypermensch, Zeitwurm, Erlebnisraum, Möglichkeitsfächer, dazu der Beschluss.
 - **Nachtrag 1:** Aus dem Möglichkeitsfächer wird ein Entscheidungsbaum.
 - **Nachtrag 2:** Fragen in Einsteins Geist und die neue Fragestellung: *Was an einem Menschen bleibt gleich, egal wer ihn betrachtet, und was ist nur Perspektive?*
+- **Nachtrag 3:** Haus, Beruf, Rente. Ein Ökonom und eine Wohnsoziologin kommen dazu, der Entscheidungsbaum wird pfadabhängig (Gabelungen existieren nur auf bestimmten Ästen), neues Szenario mit Hauskauf, Jobwechsel mit Pendeln oder Umzug, Pflege der Eltern, Renteneintritt (63, Altersteilzeit, 67, Aktivrente), Wohnen im Alter und Weitergabe des Hauses.
 - **Runde 3 · Darstellung:** Ein Leben von 0 bis 80 Jahren als Röhre in der Raumzeit (Canvas 2D), drehbar und mit Schnittebene, Erinnerungsfäden, Entscheidungsbaum, Lichtkegel, gekipptem Jetzt eines Beobachters und Reisezwilling.
 
 ## Lokal ansehen
@@ -30,6 +31,6 @@ An interdisciplinary team of nine fictional experts from physics, quantum physic
 
 The English version is in [`en/index.html`](en/index.html): a single file, no build step, no dependencies apart from Google Fonts. Both versions link to each other.
 
-**Contents:** Round 1 (discussion), Round 2 (four proposals and the resolution), a follow-up that turns the fan of possibilities into a decision tree, a second follow-up with questions in Einstein's spirit and a new question (*What about a human stays the same no matter who is looking, and what is only perspective?*), and Round 3, the model itself: a life from 0 to 80 as a tube in spacetime, with slicing plane, memory threads, decision tree, light cone, an observer's tilted present and a travelling twin.
+**Contents:** Round 1 (discussion), Round 2 (four proposals and the resolution), a follow-up that turns the fan of possibilities into a decision tree, a second follow-up with questions in Einstein's spirit and a new question (*What about a human stays the same no matter who is looking, and what is only perspective?*), a third follow-up on house, career and retirement that makes the decision tree path-dependent (forks exist only on certain branches; pension and tax details follow German rules), and Round 3, the model itself: a life from 0 to 80 as a tube in spacetime, with slicing plane, memory threads, decision tree, light cone, an observer's tilted present and a travelling twin.
 
 **Note:** The team members are invented. Einstein does not speak in the piece; his questions are inferred from his work. Only documented passages are marked as quotations: his letter after Michele Besso's death (1955) and his reference to Schopenhauer. Scales in the model are deliberately exaggerated, and the page says where.

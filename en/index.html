@@ -133,6 +133,13 @@ section{padding-block:52px 8px;display:grid;gap:22px}
 #decForm input{font:inherit;font-family:var(--f-body);font-size:.95rem;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:6px 9px;min-width:0}
 #fAge{width:5.5rem} #fTitle{width:min(100%,15rem)} #fOpts{width:min(100%,17rem)}
 .add{font-family:var(--f-mono);font-size:.78rem;background:var(--accent);color:var(--surface);border:0;border-radius:6px;padding:8px 14px;cursor:pointer}
+.scen{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:var(--f-mono);font-size:.74rem;color:var(--muted)}
+.sbtn{font-family:var(--f-mono);font-size:.76rem;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:6px;padding:5px 10px;cursor:pointer}
+.sbtn:hover{border-color:var(--accent)}
+.sbtn[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:600}
+.state.na{color:var(--muted)}
+.dec .cond{display:block;font-family:var(--f-mono);font-size:.7rem;font-weight:400;color:var(--muted);margin-top:2px}
+.dec.is-na .ttl,.dec.is-na .opts{opacity:.5}
 .formmsg{font-family:var(--f-mono);font-size:.72rem;color:var(--no);flex-basis:100%}
 .tg{display:inline-block;font-size:.58rem;letter-spacing:.06em;border:1px solid currentColor;border-radius:3px;padding:0 4px;margin-left:6px;vertical-align:1px}
 .tg.inv{color:#7FD6A6} .tg.rel{color:#F0A060} .tg.mod{color:#8A94AB}
@@ -165,9 +172,9 @@ figure.scale-fig{margin:0;display:grid;gap:10px;padding:18px;background:var(--su
 <header class="hero">
   <p class="eyebrow">Interdisciplinary working log · 3 rounds</p>
   <h1>The human in <span class="w">four</span> dimensions</h1>
-  <p class="lead">Nine experts get one brief: show a human being in four dimensions. First they argue about what the fourth dimension even is, then they weigh solutions against each other, and in the end there is a model you can walk around. Two follow-ups reshaped it afterwards: first feedback from the client, then questions in Einstein's spirit.</p>
+  <p class="lead">Nine experts get one brief: show a human being in four dimensions. First they argue about what the fourth dimension even is, then they weigh solutions against each other, and in the end there is a model you can walk around. Three follow-ups reshaped it afterwards: feedback from the client, questions in Einstein's spirit, and finally house, career and retirement.</p>
   <nav class="toc" aria-label="Sections">
-    <a href="#team">The team</a><a href="#diskussion">Round 1 · Discussion</a><a href="#loesungen">Round 2 · Solutions</a><a href="#nachtrag">Follow-up · Decisions</a><a href="#einstein">Follow-up · Einstein's questions</a><a href="#darstellung">Round 3 · The model</a><a href="../" lang="de" hreflang="de">Deutsch</a>
+    <a href="#team">The team</a><a href="#diskussion">Round 1 · Discussion</a><a href="#loesungen">Round 2 · Solutions</a><a href="#nachtrag">Follow-up · Decisions</a><a href="#einstein">Follow-up · Einstein's questions</a><a href="#leben">Follow-up · House, career, retirement</a><a href="#darstellung">Round 3 · The model</a><a href="../" lang="de" hreflang="de">Deutsch</a>
   </nav>
 </header>
 
@@ -175,7 +182,7 @@ figure.scale-fig{margin:0;display:grid;gap:10px;padding:18px;background:var(--su
   <div class="sec-head">
     <p class="eyebrow">Cast</p>
     <h2>The team</h2>
-    <p>Five disciplines were given. Four characters were added because the goal was out of reach without them: someone to moderate, someone for the geometry, someone for the body and someone to draw the result. And a layperson who forces everyone to stay understandable.</p>
+    <p>Five disciplines were given. Four characters were added because the goal was out of reach without them: someone to moderate, someone for the geometry, someone for the body and someone to draw the result. And a layperson who forces everyone to stay understandable. For the third follow-up an economist and a housing sociologist joined.</p>
   </div>
   <div class="team" id="teamGrid"></div>
 </section>
@@ -295,6 +302,23 @@ figure.scale-fig{margin:0;display:grid;gap:10px;padding:18px;background:var(--su
   </figure>
 </section>
 
+<section id="leben">
+  <div class="sec-head">
+    <p class="eyebrow">Follow-up 3 · Life decisions</p>
+    <h2>House, career, retirement</h2>
+    <p>The client wanted more concrete forks: buying a house, relocating for work, retiring at 63, staying in the house or moving. The team played them through and found that they depend on each other. Pension and tax details refer to German rules.</p>
+  </div>
+  <div id="lebenTalk"></div>
+  <div class="decision">
+    <h3>Resolution</h3>
+    <ol>
+      <li><strong>The tree becomes path-dependent.</strong> Some decisions exist only on certain branches, for example "rent out or sell the house" only after buying and moving.</li>
+      <li><strong>New scenario "House · Career · Retirement"</strong> with eight forks from age 36 to 75, including commuting as an option of its own, caring for parents and living in old age.</li>
+      <li><strong>Structure, not calculation.</strong> The model shows which paths open and close. Figures on pensions, financing and tax belong with the people responsible for them.</li>
+    </ol>
+  </div>
+</section>
+
 <section id="darstellung">
   <div class="sec-head">
     <p class="eyebrow">Round 3</p>
@@ -349,7 +373,8 @@ figure.scale-fig{margin:0;display:grid;gap:10px;padding:18px;background:var(--su
 
   <div class="decisions">
     <h3>Decisions</h3>
-    <p class="intro">Each row is a fork. If it lies before the present, it has been made: click another option to play out what would have happened. If it lies after, it is open: clicking an option marks your plan, and that branch glows brighter. The sample life is invented, so feel free to add your own decisions.</p>
+    <div class="scen" role="group" aria-label="Scenario"><span>Scenario</span><button type="button" class="sbtn" data-scen="haus" aria-pressed="false">House · Career · Retirement</button><button type="button" class="sbtn" data-scen="beispiel" aria-pressed="false">Sample life</button><button type="button" class="rm" id="scReset">reset</button></div>
+    <p class="intro">Greyed-out forks drop out on the path taken so far. Each row is a fork. If it lies before the present, it has been made: click another option to play out what would have happened. If it lies after, it is open: clicking an option marks your plan, and that branch glows brighter. The sample life is invented, so feel free to add your own decisions.</p>
     <ol class="dec-list" id="decList"></ol>
     <form id="decForm" novalidate>
       <label for="fAge">Age<input id="fAge" type="number" min="1" max="78" step="1" value="45"></label>
@@ -366,6 +391,7 @@ figure.scale-fig{margin:0;display:grid;gap:10px;padding:18px;background:var(--su
     <div><b>Mirror / Overlay / Time worm</b><span>At 0° time disappears: you see only the current slice, or all ages on top of each other. At 90° time lies in the depth axis.</span><span class="src">Feld · Castell</span></div>
     <div><b>Memory threads</b><span>From the present back to formative events. Nothing before age 3 (infantile amnesia), stronger between 10 and 30 (reminiscence bump).</span><span class="src">Vogt</span></div>
     <div><b>Decision tree</b><span>After the present the tube splits at every open decision (diamond). Before it, each fork has collapsed into one strand, and the other branches fade after about 14 years. These are open possibilities, not quantum superposition.</span><span class="src">Hasegawa · Vogt · Castell</span></div>
+    <div><b>Conditional forks</b><span>Some decisions exist only on certain branches. Diamonds appear only where the decision exists on that path. At most four forks per branch are fanned out.</span><span class="src">Feld · Hirsch · Lorenz</span></div>
     <div><b>Tilted present</b><span>For an observer moving sideways, different events are simultaneous. Their slice through the tube is oblique: one side of the body younger than the other. Exaggerated to years in the image, nanoseconds in reality.</span><span class="src">Rível · Feld</span></div>
     <div><b>Travelling twin</b><span>Leaves at 30 and returns on your 50th birthday. Their clock ran slower, their colour lags behind, and they are younger when you meet again. The sideways swing is exaggerated.</span><span class="src">Rível · Okafor</span></div>
     <div><b>Light cone</b><span>Forward from the present: what you can still reach. Backward: what could have reached you. The decision tree lies inside it. Schematic here, true scale in follow-up 2.</span><span class="src">Feld · Hasegawa</span></div>
@@ -389,6 +415,43 @@ const TEAM = [
   {id:"RC",n:"Rina Castell",f:"Visualisation designer",h:10,x:true,r:"Turns the resolution into an image you can operate."},
   {id:"TB",n:"Theo Brenner",f:"Primary school teacher, the layperson",h:50,x:true,r:"Asks the simple questions everyone else skips."}
 ];
+const EXTRA_TEAM=[
+  {id:"PH",n:"Paul Hirsch",f:"Economist, households & pensions",h:95,x:true,r:"Works out what decisions cost and how long they tie you down."},
+  {id:"SL",n:"Sabine Lorenz",f:"Housing sociologist",h:290,x:true,r:"How people live, move and stay put in old age."}
+];
+const NACHTRAG3={title:"House, career, retirement", tag:"Follow-up 3", turns:[
+  ["HS","Work out more options. I'm thinking of buying a house, relocating for work, later retiring at 63, and whether to stay in the house or move."],
+  ["IB","For that we're missing two people: someone to run the numbers on money and pensions, and someone who knows how people live. So Paul Hirsch and Sabine Lorenz have joined."],
+  ["JF","And the model has to change. Until now every decision was independent of the others. Now there are decisions that only exist on some branches. \"Stay in the house\" only exists where a house was bought earlier and not sold. The tree becomes path-dependent."],
+  ["PH","Buying a house in Bavaria comes with roughly ten percent in transaction costs: 3.5 percent real estate transfer tax, about two percent for notary and land registry, and often a share of the agent's fee. That money is gone the moment you sign. So buying usually only pays off if you stay a long time."],
+  ["SL","That's exactly where buying a house clashes with relocating for work. A house ties you to a place. If you move anyway, you're straight at the next fork: rent it out or sell."],
+  ["PH","And that one has a tax trap. In Germany, if you sell a house within ten years of buying it, the gain is taxable, unless you lived in it yourself in the year of sale and the two years before. Rent it out first and sell later, and you can easily fall into it. Here the order of decisions costs real money."],
+  ["TB","And what if you just commute instead of moving?"],
+  ["SL","That's the underrated third way, so it becomes an option of its own. Stutzer and Frey found in 2008 that people with long commutes are less satisfied on average, and the higher income doesn't make up for it. Commuting keeps the house but costs time every day."],
+  ["LV","There's more than money attached to a house. Kahneman, Knetsch and Thaler demonstrated the endowment effect in 1990: we value what we own more highly than the same thing when we don't own it. People find it hard to let go of their own house, even when it no longer fits."],
+  ["SL","You see it in old age. Once the children have moved out, many stay in a house that's too big. Housing research calls it residential remanence. Staying isn't wrong, but it's a decision too, just a quiet one. That's why \"Living in old age\" gets its own fork."],
+  ["PH","On retiring at 63 in Germany: it's possible after 35 insurance years, but it costs 0.3 percent for every month before the standard retirement age, for life. For people born in 1964 or later that's 48 months, so 14.4 percent. With 45 contribution years, people born from 1964 can retire at 65 without a reduction. And since January 2026 there's the \"Aktivrente\": if you keep working past the standard retirement age, you can earn up to 2,000 euros a month tax-free."],
+  ["KA","A word on that: the German word Rente comes from French, where rente means income, related to rendre, to give back. By its name, a pension is what comes back."],
+  ["AO","From biology: the years between 63 and 67 aren't just any four years. What you plan for them depends on health, and health varies more and more with age. The retirement question can't be calculated in percentages alone."],
+  ["MR","A footnote from me: if you move 100 metres higher up, gravity makes you age faster, by about 0.3 microseconds a year. That shouldn't carry the decision."],
+  ["YH","And we added one more decision that hits many people without them planning it: caring for their own parents. It often falls in exactly the years when you're thinking about career and retirement."],
+  ["RC","In the image, diamonds now appear only where a decision exists at all on that branch. In the list you can switch between the old sample life and the \"House · Career · Retirement\" scenario. Anything that drops out on the chosen path is greyed out."],
+  ["TB","Can I use it to work out what's right for me?"],
+  ["IB","No, and that has to be written down. The model shows which decisions depend on each other and which paths close. The calculating has to happen elsewhere: with your pension statement, a mortgage adviser, and a tax adviser for the tax questions."]
+]};
+const SCEN_HAUS=[
+ {id:"haus",a:36,t:"Buy a house",o:["buy","keep renting"],p:null},
+ {id:"job",a:38,t:"New job in another city",o:["decline","accept and commute","accept and move"],p:null},
+ {id:"hv",a:39,t:"The house after moving",o:["rent it out","sell"],p:null,n:"only if bought and moved",if:[[{id:"haus",in:[0]},{id:"job",in:[2]}]]},
+ {id:"eltern",a:52,t:"Care for parents",o:["yourself, with care leave","care service or home"],p:null},
+ {id:"rente",a:62,t:"Retirement",o:["at 63, with reduction","partial retirement, then 65","regular at 67","keep working (Aktivrente)"],p:null},
+ {id:"wohnE",a:66,t:"Living in old age",o:["stay in own house","make it barrier-free","sell, move smaller"],p:null,n:"only with own house",if:[[{id:"haus",in:[0]},{id:"hv",in:[0],na:true}]]},
+ {id:"wohnM",a:66,t:"Living in old age",o:["keep the flat","move smaller","assisted living"],p:null,n:"only without own house",if:[[{id:"haus",in:[1]}],[{id:"hv",in:[1]}]]},
+ {id:"erbe",a:75,t:"Passing on the house",o:["hand over in lifetime","leave in will","sell for an annuity"],p:null,n:"only if the house is still yours",if:[[{id:"haus",in:[0]},{id:"hv",in:[0],na:true},{id:"wohnE",in:[0,1]}]]}
+];
+const LBL={done:"made",na:"drops out",open:"open",rm:"remove",age:a=>"age "+a};
+
+TEAM.push(...EXTRA_TEAM);
 const T = Object.fromEntries(TEAM.map(m=>[m.id,m])); T.HS={id:"HS",n:"Hans",f:"Client",h:0};
 const TALK = [
  {title:"Which fourth dimension?", turns:[
@@ -466,6 +529,7 @@ const renderBlock=(b,i,N)=>`<div class="block"><h3>${b.title}<span>${b.tag||`Fra
 document.getElementById('talk').innerHTML=TALK.map((b,i)=>renderBlock(b,i,TALK.length)).join('');
 document.getElementById('nachtragTalk').innerHTML=renderBlock(NACHTRAG,0,1);
 document.getElementById('einsteinTalk').innerHTML=EINSTEIN.map((b,i)=>renderBlock(b,i,4)).join('');
+document.getElementById('lebenTalk').innerHTML=renderBlock(NACHTRAG3,0,1);
 
 /* ---------- 4D model ---------- */
 const cv=document.getElementById('cv'), ctx=cv.getContext('2d'), stage=document.getElementById('stage');
@@ -503,15 +567,36 @@ const DEF_DEC=[
  {a:41,t:"Change jobs",o:["stay","switch"],p:null},
  {a:52,t:"Go self-employed",o:["yes","no"],p:null},
  {a:63,t:"Retirement",o:["early","regular"],p:null}];
-let DEC; try{DEC=JSON.parse(localStorage.getItem('m4d-dec-en'))}catch(e){}
-if(!Array.isArray(DEC)) DEC=JSON.parse(JSON.stringify(DEF_DEC));
-const saveDec=()=>{try{localStorage.setItem('m4d-dec-en',JSON.stringify(DEC))}catch(e){}};
-const K0=0.85, GHOST=14;
+const LSUF='-en';
+const SCENS={haus:SCEN_HAUS,beispiel:DEF_DEC};
+const LSKEY={haus:'m4d-haus'+LSUF,beispiel:'m4d-dec'+LSUF};
+const clone=x=>JSON.parse(JSON.stringify(x));
+let SCEN='haus'; try{const v=localStorage.getItem('m4d-scen'+LSUF); if(v&&SCENS[v]) SCEN=v}catch(e){}
+let DEC;
+function loadScen(k){SCEN=k;let d=null;try{d=JSON.parse(localStorage.getItem(LSKEY[k]))}catch(e){}
+  DEC=Array.isArray(d)?d:clone(SCENS[k]);DEC.forEach((x,i)=>{if(!x.id)x.id='d'+x.a+'_'+i});
+  try{localStorage.setItem('m4d-scen'+LSUF,k)}catch(e){}}
+loadScen(SCEN);
+const saveDec=()=>{try{localStorage.setItem(LSKEY[SCEN],JSON.stringify(DEC))}catch(e){}};
+const K0=0.85, GHOST=14, MAXLVL=4, MAXPATHS=64;
 const ramp=x=>sm(x/7);
-const futureDecs=()=>DEC.filter(d=>d.a>S.now).sort((x,y)=>x.a-y.a).slice(0,4);
-const pastDecs=()=>DEC.filter(d=>d.a<=S.now);
-function combos(fd){let r=[[]];for(const d of fd){const n=[];for(const c of r)for(let i=0;i<d.o.length;i++)n.push([...c,i]);r=n}return r}
-function offF(a,fd,c,sF){let x=0;fd.forEach((d,i)=>{if(a>d.a)x+=(c[i]-(d.o.length-1)/2)*K0*Math.pow(0.58,i)*ramp(a-d.a)});return x*sF}
+const sortedDEC=()=>DEC.slice().sort((x,y)=>x.a-y.a);
+function applies(d,m){ if(!d.if||!d.if.length) return true;
+  return d.if.some(all=>all.every(c=>{ if(!DEC.some(x=>x.id===c.id)) return true; const v=m[c.id]; return v===undefined?!!c.na:c.in.includes(v)})) }
+function resolvePast(){ const m={},st={}; let done=0;
+  for(const d of sortedDEC()){ if(d.a>S.now) break; if(applies(d,m)){m[d.id]=d.p??0;st[d.id]='done';done++} else st[d.id]='na' }
+  return {m,st,done} }
+function futurePaths(){ const {m}=resolvePast(); const fd=sortedDEC().filter(d=>d.a>S.now); const paths=[]; let cut=false;
+  (function rec(i,map,c,lvl){ if(paths.length>=MAXPATHS){cut=true;return}
+    if(i===fd.length){paths.push(c);return}
+    const d=fd[i];
+    if(!applies(d,map)){rec(i+1,map,[...c,-1],lvl);return}
+    if(lvl>=MAXLVL){cut=true;rec(i+1,map,[...c,-1],lvl);return}
+    if(!S.fan){const j=d.p??0;rec(i+1,{...map,[d.id]:j},[...c,j],lvl+1);return}
+    for(let j=0;j<d.o.length;j++) rec(i+1,{...map,[d.id]:j},[...c,j],lvl+1);
+  })(0,m,[],0);
+  return {fd,paths,cut} }
+function offF(a,fd,c,sF){let x=0,l=0;for(let i=0;i<fd.length;i++){if(c[i]<0)continue;const d=fd[i];if(a>d.a)x+=(c[i]-(d.o.length-1)/2)*K0*Math.pow(0.58,l)*ramp(a-d.a);l++}return x*sF}
 function diamond(q,r,fill){ctx.beginPath();ctx.moveTo(q[0],q[1]-r);ctx.lineTo(q[0]+r,q[1]);ctx.lineTo(q[0],q[1]+r);ctx.lineTo(q[0]-r,q[1]);ctx.closePath();ctx.fillStyle=fill;ctx.fill()}
 function headAt(a,ox){const b=body(a),J=b.J;return P([J.hc[0]+ox,J.hc[1]+b.R*1.6,J.hc[2]],wOf(a))}
 function line(k,a0,a1,offFn,alFn,dash){let prev=null;ctx.setLineDash(dash?[2,4]:[]);
@@ -601,7 +686,8 @@ function frame(){
     ctx.font='11px "JetBrains Mono", monospace';
     if(S.skin&&now>0) for(const k of SKIN) line(k,0,now,()=>0,()=>0.22,false);
     for(let a=0;a<now-0.9;a+=2) drawFig(a,0.32,1);
-    for(const d of pastDecs()){ const p=d.p??0;
+    const R0=resolvePast();
+    for(const d of sortedDEC()){ if(d.a>now||R0.st[d.id]!=='done') continue; const p=d.p??0;
       for(let c=0;c<d.o.length;c++){ if(c===p) continue;
         const end=Math.min(80,d.a+GHOST), ox=a=>(c-p)*K0*ramp(a-d.a)*sF, fade=a=>Math.max(0,1-(a-d.a)/GHOST);
         line("hc",d.a,end,ox,a=>0.3*fade(a),true);
@@ -611,23 +697,26 @@ function frame(){
       const q=headAt(d.a,0); diamond(q,4.5,'rgba(240,236,255,.85)');
       if(labels) label(d.t+': '+d.o[p],q[0]+8,q[1]-8,'rgba(221,227,240,.9)');
     }
-    const fd=futureDecs();
-    const cs=S.fan?combos(fd):[fd.map(d=>d.p??0)];
+    const FP=futurePaths(), fd=FP.fd, cs=FP.paths;
     const anyPlan=fd.some(d=>d.p!=null);
-    const baseA=S.fan?Math.max(0.07,0.34/Math.sqrt(cs.length)):0.22;
+    const baseA=S.fan?Math.max(0.06,0.34/Math.sqrt(cs.length)):0.22, step=cs.length>12?8:4;
     for(const c of cs){
-      const planned=anyPlan&&fd.every((d,i)=>d.p==null||d.p===c[i]);
-      const al=Math.min(0.6,baseA*(planned?2.4:1)), ox=a=>offF(a,fd,c,sF);
+      const planned=anyPlan&&fd.every((d,i)=>c[i]<0||d.p==null||d.p===c[i]);
+      const al=Math.min(0.6,baseA*(planned?2.6:1)), ox=a=>offF(a,fd,c,sF);
       line("hc",now,80,ox,()=>al,false); line("pel",now,80,ox,()=>al*0.6,false);
-      for(let a=Math.ceil((now+1.5)/4)*4;a<=80;a+=4) drawFig(a,al,1,ox(a),true);
+      for(let a=Math.ceil((now+1.5)/step)*step;a<=80;a+=step) drawFig(a,al,1,ox(a),true);
     }
-    fd.forEach((d,i)=>{ const seen=new Set();
-      for(const c of cs){ const key=c.slice(0,i).join(); if(seen.has(key)) continue; seen.add(key);
-        const q=headAt(d.a,offF(d.a,fd,c,sF)); diamond(q,i===0?5:3.5,col(d.a,0.95,74));
-        if(labels&&seen.size===1) label(d.t+(i===0?' ?':''),q[0]+8,q[1]-8,'rgba(221,227,240,.95)');
-        if(labels&&i===0&&S.fan) d.o.forEach((o,j)=>{const cc=c.slice();cc[0]=j;const aa=Math.min(80,d.a+7);const qq=headAt(aa,offF(aa,fd,cc,sF));label(o,qq[0]+4,qq[1]-4,col(aa,0.95,76))});
+    const seen=new Set(), titled=new Set();
+    for(const c of cs){ let lvl=0;
+      for(let i=0;i<fd.length;i++){ if(c[i]<0) continue; const d=fd[i], key=i+':'+c.slice(0,i).join();
+        if(!seen.has(key)){ seen.add(key);
+          const q=headAt(d.a,offF(d.a,fd,c,sF)); diamond(q,lvl===0?5:3.5,col(d.a,0.95,74));
+          if(labels&&!titled.has(d.id)){titled.add(d.id);label(d.t+(lvl===0?' ?':''),q[0]+8,q[1]-8,'rgba(221,227,240,.95)')}
+          if(labels&&lvl===0&&S.fan) d.o.forEach((o,j)=>{const cc=c.slice();cc[i]=j;const aa=Math.min(80,d.a+7);const qq=headAt(aa,offF(aa,fd,cc,sF));label(o,qq[0]+4,qq[1]-4,col(aa,0.95,76))});
+        }
+        lvl++;
       }
-    });
+    }
   }
   if(!S.sliceOnly){ const sF2=Math.max(0.15,Math.sin(S.theta*Math.PI/180)); ctx.font='11px "JetBrains Mono", monospace';
     if(S.cone) drawCone(now);
@@ -667,16 +756,22 @@ function syncNow(){
   $('oSub').textContent=fmt(Math.log(1+a)/Math.log(81)*100)+' %';
   $('oObs').textContent=fmt(S.beta*0.42/2.998e8*1e9,2)+' ns';
   $('oTwin').textContent=fmt(twinAge(TW1),1)+' y (you '+TW1+')';
-  const fd=futureDecs(); $('oPast').textContent=pastDecs().length; $('oFut').textContent=combos(fd).length+(DEC.filter(d=>d.a>a).length>4?'+':'');
-  const sig=DEC.map(d=>d.a<=a?1:0).join(''); if(sig!==lastSig){lastSig=sig;renderDecs()}
+  const FP=futurePaths(); $('oPast').textContent=resolvePast().done; $('oFut').textContent=FP.paths.length+(FP.cut?'+':'');
+  const sig=SCEN+DEC.map(d=>d.a<=a?1:0).join(''); if(sig!==lastSig){lastSig=sig;renderDecs()}
 }
 let lastSig='';
 const esc=t=>String(t).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
 function renderDecs(){
-  DEC.sort((x,y)=>x.a-y.a);
-  $('decList').innerHTML=DEC.map((d,i)=>{const past=d.a<=S.now, p=past?(d.p??0):d.p;
-    return `<li class="dec"><span class="age">age ${d.a}</span><span class="ttl">${esc(d.t)}<span class="state ${past?'done':'open'}">${past?'made':'open'}</span></span><button class="rm" data-rm="${i}" type="button">remove</button>
+  const R=resolvePast();
+  const st=d=>{ if(d.a<=S.now) return R.st[d.id]||'na';
+    if(!d.if||!d.if.length) return 'open';
+    const ok=d.if.some(all=>all.every(c=>{const ref=DEC.find(x=>x.id===c.id); if(!ref||ref.a>S.now) return true; const v=R.m[c.id]; return v===undefined?!!c.na:c.in.includes(v)}));
+    return ok?'open':'na' };
+  const idx=DEC.map((d,i)=>i).sort((x,y)=>DEC[x].a-DEC[y].a);
+  $('decList').innerHTML=idx.map(i=>{const d=DEC[i], s=st(d), p=d.a<=S.now?(s==='done'?(d.p??0):null):d.p;
+    return `<li class="dec${s==='na'?' is-na':''}"><span class="age">${LBL.age(d.a)}</span><span class="ttl">${esc(d.t)}<span class="state ${s}">${LBL[s]}</span>${d.n?`<span class="cond">${esc(d.n)}</span>`:''}</span><button class="rm" data-rm="${i}" type="button">${LBL.rm}</button>
     <div class="opts" role="group" aria-label="${esc(d.t)}">${d.o.map((o,j)=>`<button type="button" class="opt" data-d="${i}" data-o="${j}" aria-pressed="${p===j}">${esc(o)}</button>`).join('')}</div></li>`}).join('');
+  document.querySelectorAll('.scen [data-scen]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.scen===SCEN));
 }
 $('decList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.rm!=null){DEC.splice(+b.dataset.rm,1)}
@@ -684,9 +779,11 @@ $('decList').addEventListener('click',e=>{const b=e.target.closest('button');if(
   saveDec(); lastSig=''; syncNow()});
 $('decForm').addEventListener('submit',e=>{e.preventDefault();const msg=$('fMsg');
   const a=Math.round(+$('fAge').value), t=$('fTitle').value.trim(), o=$('fOpts').value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,3);
-  let err=''; if(!(a>=1&&a<=78)) err='Enter an age between 1 and 78.'; else if(!t) err='Give the decision a name.'; else if(o.length<2) err='At least two options, separated by commas.'; else if(DEC.some(d=>d.a===a)) err='There is already a fork at this age.';
+  let err=''; if(!(a>=1&&a<=78)) err='Enter an age between 1 and 78.'; else if(!t) err='Give the decision a name.'; else if(o.length<2) err='At least two options, separated by commas.'; else if(DEC.some(d=>d.a===a&&!d.if)) err='There is already a fork at this age.';
   if(err){msg.textContent=err;msg.hidden=false;return} msg.hidden=true;
-  DEC.push({a,t,o,p:null}); saveDec(); $('fTitle').value='';$('fOpts').value=''; lastSig=''; syncNow()});
+  DEC.push({id:'u'+Date.now(),a,t,o,p:null}); saveDec(); $('fTitle').value='';$('fOpts').value=''; lastSig=''; syncNow()});
+document.querySelectorAll('.scen [data-scen]').forEach(b=>b.addEventListener('click',()=>{loadScen(b.dataset.scen);lastSig='';syncNow()}));
+$('scReset').addEventListener('click',()=>{try{localStorage.removeItem(LSKEY[SCEN])}catch(e){}loadScen(SCEN);lastSig='';syncNow()});
 function setMode(m){
   S.sliceOnly=m==='slice'; S.thetaT= m==='worm'?90:0; rTheta.value=S.thetaT; $('vTheta').textContent=S.thetaT+'°';
   if(reduce) S.theta=S.thetaT;
